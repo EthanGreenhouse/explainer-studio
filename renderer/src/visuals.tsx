@@ -159,7 +159,7 @@ const NumberV: React.FC<VisualProps> = ({ seg, t }) => {
 // ---------------------------------------------------------------- slam: a word or two hitting the screen
 const Slam: React.FC<VisualProps> = ({ seg, t }) => {
   const p = seg.props;
-  const at0 = Math.max(0, hit(seg, 0) - 0.12);
+  const at0 = Math.max(0, Math.min(hit(seg, 0) - 0.12, 0.3)); // never leave the screen empty waiting for a late key word
   const k = ease(t, at0, 0.16);
   const color = p.color ?? C.yellow;
   return (
@@ -898,7 +898,122 @@ const PriceWorld: React.FC<VisualProps> = ({ seg, t }) => {
   );
 };
 
+// ---------------------------------------------------------------- vault world: prepaid money flowing into a vault.
+// Your phone (balance, reload banner) on the left, a vault with a live counter on the right, coins streaming in,
+// a crowd of phones, a "never spent" pile and an interest meter. Beats state only what changes (carried forward):
+// balance, banner, flow, crowd, vault (dollars), pile (dollars), interest (bool).
+const fmtBig = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${Math.round(v / 1e6)}M` : `$${Math.round(v).toLocaleString("en-US")}`);
+
+const VaultWorld: React.FC<VisualProps> = ({ seg, t }) => {
+  let i = 0;
+  while (i + 1 < seg.steps.length && t >= at(seg, i + 1) - 0.05) i++;
+  const stateAt = (n: number) => Object.assign({}, ...seg.stepProps.slice(0, n + 1)) as Record<string, any>;
+  const cur = stateAt(i);
+  const prev = i > 0 ? stateAt(i - 1) : cur;
+  const k = ease(t, hit(seg, i) - 0.1, 0.9);
+  const num = (key: string) => lerp(prev[key] ?? 0, cur[key] ?? 0, k);
+  const balance = num("balance");
+  const vault = num("vault");
+  const pile = num("pile");
+  const flowOn = cur.flow ? 1 : 0;
+  const crowdAt = seg.stepProps.findIndex((s) => s.crowd);
+  const crowd = crowdAt >= 0 && i >= crowdAt ? ease(t, hit(seg, crowdAt) - 0.1, 0.8) : 0;
+  const bi = (() => { for (let n = i; n >= 0; n--) if (seg.stepProps[n].banner !== undefined) return n; return -1; })();
+  const banner = bi >= 0 && seg.stepProps[bi].banner ? ease(t, hit(seg, bi) - 0.1, 0.4) : 0;
+  const ii = seg.stepProps.findIndex((s) => s.interest);
+  const interest = ii >= 0 && i >= ii ? pop(t, hit(seg, ii) - 0.1) : 0;
+  const spin = t * 10;
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      {/* crowd of phones far away, each feeding the vault */}
+      {crowd > 0 &&
+        Array.from({ length: 28 }, (_, n) => {
+          const x = 40 + (n % 7) * 70 + Math.sin(n * 1.7) * 14;
+          const y = 520 + Math.floor(n / 7) * 86 + Math.cos(n * 2.1) * 10;
+          const a = ease(t, hit(seg, crowdAt) - 0.1 + n * 0.02, 0.3);
+          return <div key={n} style={{ position: "absolute", left: x, top: y, width: 34, height: 60, borderRadius: 8, border: "3px solid #4b4b58", background: "#1b1b22", opacity: a * 0.9, transform: `scale(${a}) translateY(${Math.sin(t * 2 + n) * 4}px)` }} />;
+        })}
+      {crowd > 0 && (
+        <div style={{ position: "absolute", left: 70, top: 862, transform: `scale(${crowd})`, transformOrigin: "left" }}>
+          <Pill color={C.yellow} style={{ fontSize: 34, background: "#2a2106" }}>36 million people</Pill>
+        </div>
+      )}
+      {/* coins streaming into the vault */}
+      <svg width={1080} height={900} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        {flowOn > 0 &&
+          Array.from({ length: 10 + Math.round(crowd * 26) }, (_, n) => {
+            const fromCrowd = n >= 10;
+            const sx = fromCrowd ? 60 + ((n * 53) % 460) : 330;
+            const sy = fromCrowd ? 540 + ((n * 97) % 300) : 330;
+            const p = (t * (fromCrowd ? 0.7 : 0.9) + n * 0.137) % 1;
+            const x = lerp(sx, 720, p);
+            const y = lerp(sy, 420, p) - Math.sin(p * Math.PI) * 140;
+            return <circle key={n} cx={x} cy={y} r={fromCrowd ? 9 : 13} fill="#fbbf24" stroke="#b45309" strokeWidth={3} opacity={Math.sin(p * Math.PI)} />;
+          })}
+      </svg>
+      {/* the vault */}
+      <div style={{ position: "absolute", left: 720 - 270, top: 420 - 270, width: 540, height: 540, transform: `scale(${pop(t, 0.02)})` }}>
+        <div style={{ position: "absolute", inset: 0, borderRadius: 270, background: "radial-gradient(circle at 35% 30%, #6b7280, #374151 55%, #1f2937)", boxShadow: "0 0 0 18px #4b5563, 0 0 0 26px #1f2937, 0 40px 100px rgba(0,0,0,0.7), 0 0 120px rgba(251,191,36,0.18)" }} />
+        <div style={{ position: "absolute", inset: 70, borderRadius: 200, border: "10px solid #9ca3af55" }} />
+        <svg width={540} height={540} style={{ position: "absolute", inset: 0, transform: `rotate(${spin}deg)` }}>
+          {Array.from({ length: 6 }, (_, n) => <rect key={n} x={262} y={150} width={16} height={240} rx={8} fill="#d1d5db" transform={`rotate(${n * 30} 270 270)`} />)}
+          <circle cx={270} cy={270} r={54} fill="#e5e7eb" stroke="#6b7280" strokeWidth={8} />
+        </svg>
+      </div>
+      {/* vault counter */}
+      <div style={{ position: "absolute", left: 470, top: 720, width: 500, textAlign: "center", fontFamily: FONT }}>
+        <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: 4, color: "#fbbf24" }}>HELD FOR CUSTOMERS</div>
+        <div style={{ fontSize: 96, fontWeight: 900, color: C.text, fontVariantNumeric: "tabular-nums", textShadow: "0 0 40px rgba(251,191,36,0.45)" }}>{fmtBig(vault)}</div>
+      </div>
+      {/* never spent pile */}
+      {(cur.pile ?? 0) > 0 && (
+        <div style={{ position: "absolute", left: 860, top: 30, width: 210, textAlign: "center", transform: `scale(${pop(t, hit(seg, seg.stepProps.findIndex((s) => s.pile)) - 0.1)})` }}>
+          <svg width={200} height={130} viewBox="0 0 200 130">
+            {Array.from({ length: Math.round(4 + 10 * Math.min(1, pile / (cur.pile || 1))) }, (_, n) => (
+              <ellipse key={n} cx={100 + ((n % 3) - 1) * 46} cy={118 - Math.floor(n / 3) * 16} rx={40} ry={11} fill="#fbbf24" stroke="#b45309" strokeWidth={3} />
+            ))}
+          </svg>
+          <div style={{ fontFamily: FONT, fontSize: 44, fontWeight: 900, color: C.red }}>{fmtBig(pile)}</div>
+          <div style={{ fontFamily: FONT, fontSize: 24, fontWeight: 800, color: C.dim }}>never spent</div>
+        </div>
+      )}
+      {/* your phone */}
+      <div style={{ position: "absolute", left: 50, top: 20 }}>
+        <div style={{ zoom: 0.72 }}>
+          <Phone tilt={8} t={t} ph={0}>
+            <div style={{ position: "absolute", inset: 0, padding: "70px 30px 0" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: C.dim, letterSpacing: 2 }}>COFFEE APP</div>
+              <div style={{ marginTop: 40, fontSize: 30, fontWeight: 700, color: C.dim }}>Card balance</div>
+              <div style={{ fontSize: 92, fontWeight: 900, color: "#fbbf24", fontVariantNumeric: "tabular-nums" }}>${balance.toFixed(2)}</div>
+              <div style={{ marginTop: 30, height: 90, borderRadius: 45, background: "#15803d", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, fontWeight: 900, transform: `scale(${1 + 0.04 * Math.sin(t * 5)})` }}>Reload</div>
+              <div style={{ marginTop: 26, display: "flex", gap: 12 }}>
+                {["$10", "$30", "$50"].map((x) => (
+                  <div key={x} style={{ flex: 1, height: 70, borderRadius: 18, border: `3px solid ${x !== "$10" && banner > 0.5 ? "#fbbf24" : C.line}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 800 }}>{x}</div>
+                ))}
+              </div>
+            </div>
+            {banner > 0 && (
+              <div style={{ position: "absolute", left: 14, right: 14, top: lerp(-220, 60, banner), padding: "20px 22px", borderRadius: 24, background: "#fef3c7", color: "#1c1406", fontSize: 30, fontWeight: 900, lineHeight: 1.25 }}>{seg.stepProps[bi].banner}</div>
+            )}
+          </Phone>
+        </div>
+      </div>
+      {/* interest meter */}
+      {interest > 0 && (
+        <div style={{ position: "absolute", left: 380, top: 90, transform: `scale(${interest})`, transformOrigin: "left top" }}>
+          <Card style={{ padding: "18px 26px", border: `3px solid ${C.red}99` }}>
+            <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: 3, color: C.dim }}>INTEREST PAID TO YOU</div>
+            <div style={{ fontSize: 64, fontWeight: 900, color: C.red }}>$0.00</div>
+          </Card>
+        </div>
+      )}
+      <div style={{ position: "absolute", left: 30, bottom: 6, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "#5c6380" }}>Illustration · totals from Starbucks' FY2025 annual report</div>
+    </div>
+  );
+};
+
 export const VISUALS: Record<string, React.FC<VisualProps>> = {
+  vault_world: VaultWorld,
   price_world: PriceWorld,
   phones: Phones,
   data_web: DataWeb,

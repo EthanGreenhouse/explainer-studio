@@ -1,0 +1,352 @@
+{
+  "title": "Starbucks is secretly a bank",
+  "question": "Why does Starbucks want your money early?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Starbucks 10-K, fiscal 2025 (year ended Sept 28, 2025): stored value card and loyalty program balance of $1,751.7 million.",
+    "Same report: breakage revenue of $200.4M (company-operated) + $22.0M (licensed) = about $222M in fiscal 2025; breakage is Starbucks' estimate of balances that will never be redeemed.",
+    "About 36 million US Starbucks Rewards members active in the last 90 days (Starbucks, FY26 Q4 digital dashboard).",
+    "Rewards program from March 10, 2026: 10 bonus Stars for a digital reload of $30 or more, 25 for $50 or more (Starbucks press release).",
+    "Starbucks pays no interest on card balances (balances are prepaid store credit, not deposits).",
+    "'A free loan' is our framing of prepaid balances (Starbucks gets the cash before it sells the coffee); it is not Starbucks' own description.",
+    "The $25 and $2.37 balances are illustrations."
+  ],
+  "beats": [
+    {
+      "text": "Why does Starbucks want your money before you're even thirsty?",
+      "key": "before",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world",
+        "balance": 0,
+        "vault": 0
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "You load $25 on the app, so your coffee is ready faster.",
+      "key": "$25",
+      "sfx": "cash@$25",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world",
+        "balance": 25,
+        "flow": true
+      },
+      "focus": [
+        194,
+        304,
+        1.45
+      ]
+    },
+    {
+      "text": "Seems harmless.",
+      "key": "harmless",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world"
+      },
+      "focus": [
+        330,
+        360,
+        1.15
+      ]
+    },
+    {
+      "text": "But 36 million people are doing the same thing.",
+      "key": "36 million",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world",
+        "crowd": true
+      },
+      "focus": [
+        400,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "And right now, Starbucks is holding about $1.75B of it.",
+      "key": "$1.75B",
+      "sfx": "sting@holding",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world",
+        "vault": 1751700000
+      },
+      "focus": [
+        720,
+        560,
+        1.25
+      ]
+    },
+    {
+      "text": "Money you already paid, for coffee you haven't drunk yet.",
+      "key": "haven't",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world"
+      },
+      "focus": [
+        600,
+        420,
+        1.0
+      ]
+    },
+    {
+      "text": "That's not a coffee shop.",
+      "key": "coffee shop",
+      "visual": {
+        "id": "v",
+        "kind": "vault_world"
+      },
+      "focus": [
+        720,
+        420,
+        1.3
+      ]
+    },
+    {
+      "text": "That's a bank.",
+      "key": "bank",
+      "sfx": "punch@bank",
+      "visual": {
+        "id": "bank",
+        "kind": "slam",
+        "text": "IT'S A\nBANK",
+        "color": "#fbbf24"
+      }
+    },
+    {
+      "text": "Except a bank pays you interest.",
+      "key": "interest",
+      "visual": {
+        "id": "cmp",
+        "kind": "compare",
+        "left": "+%",
+        "right": "$0",
+        "same": false,
+        "leftLabel": "Your bank",
+        "rightLabel": "Your coffee app"
+      }
+    },
+    {
+      "text": "Starbucks pays you nothing,",
+      "key": "nothing",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "balance": 25,
+        "vault": 1751700000,
+        "flow": true,
+        "crowd": true,
+        "interest": true
+      },
+      "focus": [
+        560,
+        170,
+        1.3
+      ]
+    },
+    {
+      "text": "and it gets to use your $25 today.",
+      "key": "today",
+      "sfx": "cash@today",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        720,
+        420,
+        1.2
+      ]
+    },
+    {
+      "text": "Imagine 36 million people each lending you $25, for free.",
+      "key": "for free",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        400,
+        600,
+        1.05
+      ]
+    },
+    {
+      "text": "That's the deal, every time you reload.",
+      "key": "reload",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        194,
+        330,
+        1.4
+      ]
+    },
+    {
+      "text": "That's also why the app pays you to load more.",
+      "key": "load more",
+      "sfx": "ding@load",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "banner": "Reload $30: +10 Stars\nReload $50: +25 Stars"
+      },
+      "focus": [
+        194,
+        260,
+        1.45
+      ]
+    },
+    {
+      "text": "Load $30, get 10 bonus Stars. Load $50, get 25.",
+      "key": "25",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "balance": 50
+      },
+      "focus": [
+        194,
+        330,
+        1.45
+      ]
+    },
+    {
+      "text": "Bigger loads, more of your money in their vault.",
+      "key": "vault",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "banner": ""
+      },
+      "focus": [
+        640,
+        420,
+        1.0
+      ]
+    },
+    {
+      "text": "And some of it never comes back out.",
+      "key": "never",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        880,
+        200,
+        1.15
+      ]
+    },
+    {
+      "text": "Like the $2.37 you forgot was still on your card.",
+      "key": "$2.37",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "balance": 2.37
+      },
+      "focus": [
+        194,
+        304,
+        1.45
+      ]
+    },
+    {
+      "text": "Millions of those add up.",
+      "key": "add up",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        600,
+        480,
+        1.0
+      ]
+    },
+    {
+      "text": "Last year, Starbucks counted $222M as money it expects nobody will ever spend.",
+      "key": "$222M",
+      "sfx": "sting@counted",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world",
+        "pile": 222400000
+      },
+      "focus": [
+        900,
+        150,
+        1.3
+      ]
+    },
+    {
+      "text": "And that becomes revenue.",
+      "key": "revenue",
+      "sfx": "cash@revenue",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        760,
+        300,
+        1.05
+      ]
+    },
+    {
+      "text": "So why does Starbucks want your money early?",
+      "key": "early",
+      "visual": {
+        "id": "v2",
+        "kind": "vault_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Because your balance isn't a wallet. It's a free loan, and you're the lender.",
+      "key": "free loan",
+      "answer": true,
+      "sfx": "ding@free",
+      "visual": {
+        "id": "loan",
+        "kind": "slam",
+        "text": "YOU'RE THE\nLENDER",
+        "color": "#22c55e"
+      }
+    },
+    {
+      "text": "Send this to the friend with $40 sitting in their Starbucks app.",
+      "key": "Send",
+      "visual": {
+        "id": "v3",
+        "kind": "vault_world",
+        "balance": 40,
+        "vault": 1751700000,
+        "flow": true,
+        "crowd": true
+      },
+      "focus": [
+        194,
+        304,
+        1.3
+      ]
+    }
+  ]
+}
