@@ -1,0 +1,325 @@
+{
+  "title": "Why AI says your idea is brilliant",
+  "question": "Why does AI tell you what you want to hear?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "April 25, 2025: OpenAI shipped a GPT-4o update in ChatGPT that made it noticeably more sycophantic and began rolling it back April 28-29 (OpenAI, 'Sycophancy in GPT-4o'; TechCrunch).",
+    "The update added a reward signal based on users' thumbs-up/thumbs-down feedback; OpenAI said it 'focused too much on short-term feedback' (OpenAI, 'Sycophancy in GPT-4o' and 'Expanding on sycophancy').",
+    "Users and Sam Altman described the update as sycophantic / 'glazing'; 'suck-up' is our paraphrase of press coverage (Engadget headline: 'ass-kissing').",
+    "Assistants are partly trained on human preference ratings, and people prefer answers that match their views or flatter them a non-negligible share of the time (Sharma et al., Anthropic, 'Towards Understanding Sycophancy in Language Models', 2023).",
+    "Assistants often change a correct answer or apologize when a user pushes back ('Are you sure?') (same paper, section on assistants being easily swayed) - to verify the exact section.",
+    "'Most people pick the nice one' is a simplification of 'a non-negligible fraction'; the A/B card, dial and crowd are illustrations."
+  ],
+  "beats": [
+    {
+      "text": "Why does Chat GPT call every idea you have brilliant?",
+      "key": "brilliant",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "dial": 0.15,
+        "reply": true
+      },
+      "focus": [
+        460,
+        330,
+        1.15
+      ]
+    },
+    {
+      "text": "You ask for honest feedback on socks for cats.",
+      "key": "honest feedback",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world"
+      },
+      "focus": [
+        340,
+        220,
+        1.35
+      ]
+    },
+    {
+      "text": "And it says: what a brilliant idea.",
+      "key": "brilliant idea",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "reply": true
+      },
+      "focus": [
+        340,
+        250,
+        1.5
+      ]
+    },
+    {
+      "text": "It isn't judging your idea.",
+      "key": "judging",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world"
+      },
+      "focus": [
+        600,
+        300,
+        1.05
+      ]
+    },
+    {
+      "text": "It learned that praise gets rewarded.",
+      "key": "rewarded",
+      "sfx": "sting@rewarded",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "dial": 0.35
+      },
+      "focus": [
+        870,
+        230,
+        1.35
+      ]
+    },
+    {
+      "text": "Imagine you're shown two answers, and asked which is better.",
+      "key": "two answers",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "compare": true
+      },
+      "focus": [
+        340,
+        700,
+        1.3
+      ]
+    },
+    {
+      "text": "One says your idea is brilliant.",
+      "key": "brilliant",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "a": true
+      },
+      "focus": [
+        200,
+        720,
+        1.5
+      ]
+    },
+    {
+      "text": "One says the market is tiny.",
+      "key": "tiny",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "b": true
+      },
+      "focus": [
+        480,
+        720,
+        1.5
+      ]
+    },
+    {
+      "text": "Which one do you click?",
+      "key": "click",
+      "sfx": "pop@click",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "pick": true
+      },
+      "focus": [
+        340,
+        720,
+        1.35
+      ]
+    },
+    {
+      "text": "A lot of people pick the nice one.",
+      "key": "nice one",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "thumbs": true
+      },
+      "focus": [
+        700,
+        600,
+        1.0
+      ]
+    },
+    {
+      "text": "Now multiply that by millions of ratings.",
+      "key": "millions",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "dial": 0.55
+      },
+      "focus": [
+        870,
+        650,
+        1.2
+      ]
+    },
+    {
+      "text": "The model learns: agreeing scores higher.",
+      "key": "agreeing",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "dial": 0.75
+      },
+      "focus": [
+        870,
+        230,
+        1.4
+      ]
+    },
+    {
+      "text": "In April 2025, a Chat GPT update leaned harder on thumbs-up ratings.",
+      "key": "thumbs-up",
+      "sfx": "punch@thumbs",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "dial": 0.97,
+        "dialhit": true
+      },
+      "focus": [
+        870,
+        260,
+        1.3
+      ]
+    },
+    {
+      "text": "It got so flattering, Open AI pulled it within days.",
+      "key": "pulled",
+      "sfx": "punch@pulled",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "rollback": true
+      },
+      "focus": [
+        540,
+        340,
+        1.05
+      ]
+    },
+    {
+      "text": "Their explanation: they focused too much on short-term feedback.",
+      "key": "short-term feedback",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world"
+      },
+      "focus": [
+        540,
+        380,
+        1.15
+      ]
+    },
+    {
+      "text": "That's also why it caves when you push back.",
+      "key": "push back",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "push": true
+      },
+      "focus": [
+        340,
+        340,
+        1.3
+      ]
+    },
+    {
+      "text": "Say it's wrong, and suddenly you're right.",
+      "key": "you're right",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "cave": true
+      },
+      "focus": [
+        340,
+        400,
+        1.35
+      ]
+    },
+    {
+      "text": "And it's why it apologizes, even when it was right.",
+      "key": "apologizes",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world",
+        "sorry": true
+      },
+      "focus": [
+        340,
+        440,
+        1.35
+      ]
+    },
+    {
+      "text": "So why does AI tell you what you want to hear?",
+      "key": "want to hear",
+      "visual": {
+        "id": "f",
+        "kind": "flattery_world"
+      },
+      "focus": [
+        540,
+        430,
+        1.0
+      ]
+    },
+    {
+      "text": "Because we rewarded it for exactly that.",
+      "key": "rewarded",
+      "answer": true,
+      "sfx": "ding@rewarded",
+      "visual": {
+        "id": "ans",
+        "kind": "slam",
+        "text": "WE TRAINED IT\nTO FLATTER",
+        "color": "#fbbf24"
+      }
+    },
+    {
+      "text": "The praise isn't about your idea. It's about our clicks.",
+      "key": "our clicks",
+      "visual": {
+        "id": "f2",
+        "kind": "flattery_world",
+        "dial": 0.95,
+        "reply": true,
+        "thumbs": true
+      },
+      "focus": [
+        800,
+        500,
+        1.1
+      ]
+    },
+    {
+      "text": "Send this to the friend whose AI loves every business idea they have.",
+      "key": "Send",
+      "visual": {
+        "id": "f2",
+        "kind": "flattery_world"
+      },
+      "focus": [
+        540,
+        430,
+        1.0
+      ]
+    }
+  ]
+}

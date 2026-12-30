@@ -1,0 +1,369 @@
+{
+  "title": "Why your package flies to Memphis",
+  "question": "Why fly to Memphis to cross town?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "About 150 FedEx planes land at the Memphis World Hub every night between about 10 p.m. and 1 a.m. CT (AeroXplorer, 'Memphis at Midnight'; Fox News on the Memphis hub).",
+    "About 1.5 million packages on an average night, more at peak (Fox News; AeroXplorer). Older reports say 1.2-1.6 million.",
+    "The night sort takes about three hours and ends around 2 a.m. (Fox News; MIT Technology Review 'The Miracle of Memphis').",
+    "The hub has about 84 miles of conveyor belts (Fox News; Logistics Management).",
+    "Hub and spoke: packages fly into the hub, are sorted by destination and fly back out on planes to destination stations (Fox News; Logistics Management).",
+    "Softened: a Boston-to-Worcester overnight package *can* route through Memphis; local shipments may also go by truck or through FedEx's other hubs. The script says 'can'.",
+    "Boston to Memphis is about 1,100 miles in a straight line (great-circle distance, ~1,140 mi).",
+    "30 cities connected point to point need 30 x 29 / 2 = 435 routes; one hub needs 30. Illustration of the logic, not FedEx's real network.",
+    "Overnight drop-off cutoffs vary by location; the script says only that the cutoff is early because the truck has to catch the night flight.",
+    "The 2:04 AM tracking scan is an illustration."
+  ],
+  "beats": [
+    {
+      "text": "Why would a package fly to Memphis just to cross town?",
+      "key": "Memphis",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "you"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Ship something overnight from Boston to Worcester, forty miles away,",
+      "key": "forty miles",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        930,
+        330,
+        1.5
+      ]
+    },
+    {
+      "text": "and it can fly through Memphis first.",
+      "key": "through Memphis",
+      "sfx": "whoosh@through",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "via": true
+      },
+      "focus": [
+        800,
+        420,
+        1.1
+      ]
+    },
+    {
+      "text": "That's over a thousand miles each way.",
+      "key": "thousand miles",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "pill": "~1,100 miles each way"
+      },
+      "focus": [
+        780,
+        470,
+        1.05
+      ]
+    },
+    {
+      "text": "And it still arrives by morning.",
+      "key": "morning",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        930,
+        330,
+        1.4
+      ]
+    },
+    {
+      "text": "The long way isn't a mistake. It's the whole system.",
+      "key": "whole system",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "pill": ""
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Imagine connecting every city to every other city with a direct flight.",
+      "key": "every other city",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "mesh"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Thirty cities would need 435 routes.",
+      "key": "435",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "pill": "30 cities · 435 routes"
+      },
+      "focus": [
+        540,
+        470,
+        1.05
+      ]
+    },
+    {
+      "text": "Most of those planes would fly half empty.",
+      "key": "half empty",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        400,
+        420,
+        1.35
+      ]
+    },
+    {
+      "text": "Now send every plane to one hub instead.",
+      "key": "one hub",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "spokes",
+        "pill": "30 cities · 30 routes"
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "Thirty routes, and every plane flies full.",
+      "key": "full",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        643,
+        496,
+        1.3
+      ]
+    },
+    {
+      "text": "That's FedEx's hub in Memphis.",
+      "key": "Memphis",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "pill": ""
+      },
+      "focus": [
+        643,
+        496,
+        1.6
+      ]
+    },
+    {
+      "text": "About 150 planes land there between 10 p.m. and 1 a.m.",
+      "key": "150",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "in",
+        "clock": 180
+      },
+      "focus": [
+        540,
+        430,
+        1.0
+      ]
+    },
+    {
+      "text": "Around one and a half million packages come off them,",
+      "key": "million",
+      "sfx": "cash@million",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "count": 1500000
+      },
+      "focus": [
+        700,
+        260,
+        1.1
+      ]
+    },
+    {
+      "text": "and get scanned and sorted on 84 miles of conveyor belts,",
+      "key": "84 miles",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "sort"
+      },
+      "focus": [
+        540,
+        435,
+        1.25
+      ]
+    },
+    {
+      "text": "in about three hours.",
+      "key": "three hours",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "clock": 240
+      },
+      "focus": [
+        540,
+        300,
+        1.0
+      ]
+    },
+    {
+      "text": "Then the planes fly back out before dawn,",
+      "key": "back out",
+      "sfx": "whoosh@back",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "mode": "out"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "and your package rides along to Worcester.",
+      "key": "Worcester",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        900,
+        360,
+        1.35
+      ]
+    },
+    {
+      "text": "That's also why the overnight drop-off cutoff is so early.",
+      "key": "cutoff",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "pill": "The truck has to catch tonight's flight"
+      },
+      "focus": [
+        540,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "The truck has to catch tonight's plane to Memphis.",
+      "key": "tonight's plane",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        800,
+        420,
+        1.15
+      ]
+    },
+    {
+      "text": "And it's why your tracking says Memphis at two in the morning.",
+      "key": "two in the morning",
+      "sfx": "ding@two",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world",
+        "track": true,
+        "pill": ""
+      },
+      "focus": [
+        320,
+        720,
+        1.3
+      ]
+    },
+    {
+      "text": "So why does a package fly to Memphis to cross town?",
+      "key": "cross town",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Because one hub with full planes beats hundreds of half-empty shortcuts.",
+      "key": "one hub",
+      "answer": true,
+      "sfx": "ding@one",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        643,
+        496,
+        1.4
+      ]
+    },
+    {
+      "text": "The long way is the fast way.",
+      "key": "fast way",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.05
+      ]
+    },
+    {
+      "text": "Send this to the friend who refreshes their tracking page all night.",
+      "key": "Send",
+      "visual": {
+        "id": "hub",
+        "kind": "hub_world"
+      },
+      "focus": [
+        330,
+        710,
+        1.2
+      ]
+    }
+  ]
+}

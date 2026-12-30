@@ -1,0 +1,357 @@
+{
+  "title": "Your airline is a credit card company with planes",
+  "question": "Who pays for your free miles?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Delta's remuneration from American Express was about $8.2B in 2025 (+11%), and Delta expects about $9B in 2026 (Delta CEO Ed Bastian via earnings coverage; card-savvy.com, Payments Dive).",
+    "In 2020 American Airlines had its AAdvantage program appraised at $19.5B-$31.5B (SEC filing; earlier CFO estimate $18-30B) and used it as collateral for a U.S. Treasury loan of up to $7.5B (Treasury transaction summary). American's stock market value was under $10B at the time (Motley Fool, June 2020). The appraisal was commissioned by the airline, not an independent market price.",
+    "Banks buy miles from airlines to award to cardholders; co-brand card deals pay airlines for miles and marketing (general, well documented).",
+    "'Your swipes earn the bank more than the miles cost' is our summary of why banks pay: swipe fees, interest and annual fees fund the program (general).",
+    "The 60,000-mile sign-up bonus is an illustration (typical of co-brand card offers).",
+    "Miles 'seem to buy less over time': airlines set award prices and have repeatedly raised them (general, widely reported; phrased softly)."
+  ],
+  "beats": [
+    {
+      "text": "You got 60,000 free miles just for opening a credit card. So who paid for them?",
+      "key": "60,000",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "miles": 60000
+      },
+      "focus": [
+        300,
+        640,
+        1.25
+      ]
+    },
+    {
+      "text": "It wasn't the airline.",
+      "key": "wasn't",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        280,
+        1.15
+      ]
+    },
+    {
+      "text": "The airline got paid.",
+      "key": "paid",
+      "sfx": "cash@paid",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "flow": true
+      },
+      "focus": [
+        480,
+        430,
+        1.0
+      ]
+    },
+    {
+      "text": "Every mile you earn on that card, your bank bought from the airline.",
+      "key": "bought",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        380,
+        500,
+        1.15
+      ]
+    },
+    {
+      "text": "And banks buy a lot of them.",
+      "key": "a lot",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "In 2025, American Express paid Delta about $8.2B.",
+      "key": "$8.2B",
+      "sfx": "sting@paid",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "bank": 8200000000,
+        "bankLabel": "American Express → Delta, 2025"
+      },
+      "focus": [
+        815,
+        580,
+        1.3
+      ]
+    },
+    {
+      "text": "Delta expects about $9B this year.",
+      "key": "$9B",
+      "sfx": "cash@expects",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "bank": 9000000000,
+        "bankLabel": "Delta's forecast for 2026"
+      },
+      "focus": [
+        815,
+        580,
+        1.3
+      ]
+    },
+    {
+      "text": "Now imagine you run an airline.",
+      "key": "imagine",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        280,
+        1.1
+      ]
+    },
+    {
+      "text": "Flying is brutally expensive. Fuel, pilots, planes.",
+      "key": "expensive",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "costs": true
+      },
+      "focus": [
+        540,
+        200,
+        1.2
+      ]
+    },
+    {
+      "text": "But miles cost you almost nothing to make.",
+      "key": "almost nothing",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "costs": false,
+        "printing": true
+      },
+      "focus": [
+        420,
+        420,
+        1.05
+      ]
+    },
+    {
+      "text": "You just type a bigger number.",
+      "key": "bigger number",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "miles": 250000
+      },
+      "focus": [
+        300,
+        680,
+        1.3
+      ]
+    },
+    {
+      "text": "Then you sell those miles to a bank, for real money.",
+      "key": "real money",
+      "sfx": "cash@real",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "printing": false
+      },
+      "focus": [
+        480,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "In 2020, American Airlines needed a loan.",
+      "key": "loan",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "compare": true
+      },
+      "focus": [
+        700,
+        500,
+        1.0
+      ]
+    },
+    {
+      "text": "Appraisers valued its miles program at up to $31.5B.",
+      "key": "$31.5B",
+      "sfx": "sting@valued",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "appraisal": 31500000000
+      },
+      "focus": [
+        820,
+        640,
+        1.25
+      ]
+    },
+    {
+      "text": "The entire airline was worth less than $10B on the stock market.",
+      "key": "less than $10B",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "market": 10000000000
+      },
+      "focus": [
+        820,
+        660,
+        1.25
+      ]
+    },
+    {
+      "text": "The miles were worth more than the airline.",
+      "key": "more than the airline",
+      "sfx": "punch@more",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        700,
+        560,
+        1.05
+      ]
+    },
+    {
+      "text": "And the government lent against them.",
+      "key": "lent",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "pill": "U.S. Treasury loan, backed by the miles program"
+      },
+      "focus": [
+        420,
+        260,
+        1.05
+      ]
+    },
+    {
+      "text": "That's also why there's a card pitch on your flight.",
+      "key": "card pitch",
+      "sfx": "ding@pitch",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "pitch": "Sign up today: 60,000 bonus miles!",
+        "pill": ""
+      },
+      "focus": [
+        660,
+        130,
+        1.25
+      ]
+    },
+    {
+      "text": "And it's why your miles seem to buy less over time.",
+      "key": "buy less",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "pitch": false,
+        "printing": true
+      },
+      "focus": [
+        300,
+        640,
+        1.2
+      ]
+    },
+    {
+      "text": "The airline makes the miles, and the airline sets their price.",
+      "key": "sets their price",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        300,
+        1.1
+      ]
+    },
+    {
+      "text": "So who pays for your free miles?",
+      "key": "free miles",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world",
+        "printing": false
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Your bank does, because your swipes make it more than the miles cost.",
+      "key": "swipes",
+      "answer": true,
+      "sfx": "ding@swipes",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        300,
+        620,
+        1.2
+      ]
+    },
+    {
+      "text": "Your airline isn't just selling seats. It's a credit card company with planes.",
+      "key": "with planes",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        300,
+        1.05
+      ]
+    },
+    {
+      "text": "Send this to the friend who books every trip for the points.",
+      "key": "Send",
+      "visual": {
+        "id": "a",
+        "kind": "airline_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    }
+  ]
+}

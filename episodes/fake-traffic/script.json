@@ -1,0 +1,341 @@
+{
+  "title": "How your map knows where traffic is",
+  "question": "How does your map know where traffic is?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "In early 2020 Berlin artist Simon Weckert pulled a handcart with 99 phones running Google Maps down near-empty streets, and Google Maps showed a traffic jam there (Hyperallergic, The Verge/Vice, Business Insider, CNN, Feb 2020).",
+    "The phones were rented/secondhand Android phones with 99 SIM cards (Hyperallergic; Designboom).",
+    "Google's response: it said it appreciated creative uses of Google Maps like this because they help make maps work better (Business Insider, Feb 2020). No further action confirmed.",
+    "Live traffic is estimated from anonymized location and speed data sent by phones with location turned on (Google blog 'The bright side of sitting in traffic: crowdsourcing road congestion data', 2009). To verify against Google's current help page.",
+    "Payoffs (rerouting mid-drive, crashes showing up on the map quickly) follow from that mechanism; stated generally, no specific case claimed.",
+    "The 41 mph reading and the street layout are illustrations; the map app on screen is a generic 'MAPS', not Google's."
+  ],
+  "beats": [
+    {
+      "text": "Your map turns a street red before you can even see the traffic. How?",
+      "key": "red",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "In 2020, an artist in Berlin made a traffic jam out of nothing.",
+      "key": "out of nothing",
+      "sfx": "scratch@nothing",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": "Berlin, 2020"
+      },
+      "focus": [
+        540,
+        465,
+        1.3
+      ]
+    },
+    {
+      "text": "The street was empty.",
+      "key": "empty",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        540,
+        465,
+        1.6
+      ]
+    },
+    {
+      "text": "But on the map, it turned red.",
+      "key": "red",
+      "sfx": "punch@red",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "red": true,
+        "phone": true
+      },
+      "focus": [
+        760,
+        380,
+        1.15
+      ]
+    },
+    {
+      "text": "All he had was a wagon.",
+      "key": "wagon",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "wagon": true
+      },
+      "focus": [
+        200,
+        465,
+        1.6
+      ]
+    },
+    {
+      "text": "Inside it: 99 phones, all running the map app.",
+      "key": "99 phones",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": "99 phones in a handcart",
+        "phone": false
+      },
+      "focus": [
+        250,
+        465,
+        1.8
+      ]
+    },
+    {
+      "text": "He walked them down the street, slowly.",
+      "key": "slowly",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        400,
+        470,
+        1.25
+      ]
+    },
+    {
+      "text": "Because your map doesn't watch the road. It watches phones.",
+      "key": "watches phones",
+      "sfx": "sting@watches",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": ""
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "Imagine you're driving with the map open.",
+      "key": "driving",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "you": true
+      },
+      "focus": [
+        330,
+        260,
+        1.45
+      ]
+    },
+    {
+      "text": "Your phone keeps sending back where it is, and how fast it's moving.",
+      "key": "how fast",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "send": true
+      },
+      "focus": [
+        430,
+        170,
+        1.2
+      ]
+    },
+    {
+      "text": "Thousands of phones do the same, anonymously.",
+      "key": "anonymously",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "anon": true,
+        "pill": "anonymized location + speed"
+      },
+      "focus": [
+        540,
+        420,
+        1.0
+      ]
+    },
+    {
+      "text": "Phones moving fast mean green.",
+      "key": "green",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": ""
+      },
+      "focus": [
+        540,
+        600,
+        1.3
+      ]
+    },
+    {
+      "text": "Phones crawling mean red.",
+      "key": "red",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        560,
+        465,
+        1.35
+      ]
+    },
+    {
+      "text": "So 99 phones crawling at walking speed looked exactly like a traffic jam.",
+      "key": "traffic jam",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "phone": true
+      },
+      "focus": [
+        700,
+        400,
+        1.05
+      ]
+    },
+    {
+      "text": "That's also why your route changes in the middle of a drive.",
+      "key": "route changes",
+      "sfx": "ding@route",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "phone": false,
+        "reroute": true
+      },
+      "focus": [
+        600,
+        520,
+        1.05
+      ]
+    },
+    {
+      "text": "The phones ahead of you slowed down first.",
+      "key": "slowed down",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        600,
+        470,
+        1.3
+      ]
+    },
+    {
+      "text": "And it's why a crash shows up on the map before it's on the news.",
+      "key": "crash",
+      "sfx": "punch@crash",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "crash": true
+      },
+      "focus": [
+        760,
+        250,
+        1.45
+      ]
+    },
+    {
+      "text": "The phones stuck behind it are already reporting it.",
+      "key": "already",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        700,
+        220,
+        1.2
+      ]
+    },
+    {
+      "text": "Google said it welcomed creative uses like this, because they help improve the map.",
+      "key": "creative",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": "Google: creative uses help the map improve"
+      },
+      "focus": [
+        540,
+        600,
+        1.0
+      ]
+    },
+    {
+      "text": "So how does your map know where traffic is?",
+      "key": "traffic",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "pill": ""
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "It's watching how fast everyone's phones are moving.",
+      "key": "everyone's phones",
+      "answer": true,
+      "sfx": "ding@everyone's",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world",
+        "phone": true
+      },
+      "focus": [
+        760,
+        380,
+        1.1
+      ]
+    },
+    {
+      "text": "A traffic jam is just a lot of phones going slow.",
+      "key": "going slow",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        500,
+        465,
+        1.4
+      ]
+    },
+    {
+      "text": "Send this to the friend who trusts the map more than their own eyes.",
+      "key": "Send",
+      "visual": {
+        "id": "tr",
+        "kind": "traffic_world"
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "title": "Why ChatGPT forgets the first thing you told it",
+  "question": "Why does AI forget what you told it?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Chat models keep no memory between requests: the app resends the conversation with every new message, and the model reads it again (OpenAI developer docs, 'Conversation state'; general explainers such as Taskade's 'Stateless vs stateful AI').",
+    "Everything sent has to fit in a limited context window; when a chat outgrows it, apps commonly drop or summarize the oldest messages (general practice described in developer guides; the exact behavior differs by product and is not published for ChatGPT).",
+    "'Lost in the Middle' (Liu et al., 2023; TACL 2024): models use information at the start and end of a long input better than information in the middle.",
+    "ChatGPT's saved memories are stored separately from chat history and are referenced in new chats (OpenAI Help Center, 'Memory FAQ').",
+    "The 'call me Captain' chat, 'forty messages' and the reply 'Sure thing, Sam' are illustrations."
+  ],
+  "beats": [
+    {
+      "text": "Why does ChatGPT forget the very first thing you told it?",
+      "key": "forget",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 14,
+        "label": 40
+      },
+      "focus": [
+        290,
+        700,
+        1.3
+      ]
+    },
+    {
+      "text": "You said: from now on, call me Captain.",
+      "key": "Captain",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 2,
+        "label": 2
+      },
+      "focus": [
+        400,
+        640,
+        1.35
+      ]
+    },
+    {
+      "text": "It said: aye aye, Captain!",
+      "key": "aye",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        290,
+        736,
+        1.3
+      ]
+    },
+    {
+      "text": "Forty messages later? Sure thing, Sam.",
+      "key": "Sam",
+      "sfx": "scratch@Sam",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 14,
+        "label": 40
+      },
+      "focus": [
+        290,
+        736,
+        1.4
+      ]
+    },
+    {
+      "text": "It didn't get bored. It never remembered you at all.",
+      "key": "never remembered",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "nomem": true
+      },
+      "focus": [
+        870,
+        380,
+        1.3
+      ]
+    },
+    {
+      "text": "ChatGPT keeps no memory of the chat between messages.",
+      "key": "no memory",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        520,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Every time you hit send, it reads the whole thing again, from the top.",
+      "key": "whole thing",
+      "sfx": "pop@whole",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "read": true
+      },
+      "focus": [
+        420,
+        450,
+        1.05
+      ]
+    },
+    {
+      "text": "Message one, message two, all forty. Every single time.",
+      "key": "Every single time",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        870,
+        360,
+        1.35
+      ]
+    },
+    {
+      "text": "Imagine re-reading a whole group chat before every reply.",
+      "key": "group chat",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        340,
+        460,
+        1.1
+      ]
+    },
+    {
+      "text": "At some point, it doesn't fit.",
+      "key": "doesn't fit",
+      "sfx": "punch@fit",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "window": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "The AI can only read so much at once. Call it a reading window.",
+      "key": "reading window",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        340,
+        200,
+        1.3
+      ]
+    },
+    {
+      "text": "When the chat gets too long, the oldest messages fall outside it.",
+      "key": "oldest",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 7,
+        "trimmed": true
+      },
+      "focus": [
+        340,
+        200,
+        1.15
+      ]
+    },
+    {
+      "text": "Many apps cut them, or squash them into a short summary.",
+      "key": "summary",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "summary": true
+      },
+      "focus": [
+        330,
+        820,
+        1.3
+      ]
+    },
+    {
+      "text": "And your first rule? It was the oldest message.",
+      "key": "oldest message",
+      "sfx": "sting@oldest",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        400,
+        90,
+        1.45
+      ]
+    },
+    {
+      "text": "Even before that, a long chat spreads its attention thin.",
+      "key": "attention thin",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Researchers found models miss details buried in the middle of long text.",
+      "key": "middle",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "study": true
+      },
+      "focus": [
+        870,
+        420,
+        1.3
+      ]
+    },
+    {
+      "text": "That's also why starting a new chat fixes it.",
+      "key": "new chat",
+      "sfx": "ding@new",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 2,
+        "label": 2,
+        "trimmed": false,
+        "summary": false,
+        "window": false,
+        "read": false
+      },
+      "focus": [
+        400,
+        640,
+        1.3
+      ]
+    },
+    {
+      "text": "Fresh start. Your rule is back at the top.",
+      "key": "back",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        400,
+        640,
+        1.4
+      ]
+    },
+    {
+      "text": "And it's also why chat apps added memory.",
+      "key": "memory",
+      "sfx": "pop@memory",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "memory": true
+      },
+      "focus": [
+        865,
+        690,
+        1.3
+      ]
+    },
+    {
+      "text": "It's not the chat. It's a separate note, handed in with every new one.",
+      "key": "separate note",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        700,
+        600,
+        1.05
+      ]
+    },
+    {
+      "text": "So why does AI forget what you told it?",
+      "key": "forget",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "msgs": 14,
+        "label": 40,
+        "read": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Because it was never remembering. It was re-reading, and it ran out of room.",
+      "key": "re-reading",
+      "answer": true,
+      "sfx": "ding@re-reading",
+      "visual": {
+        "id": "w",
+        "kind": "context_world",
+        "window": true
+      },
+      "focus": [
+        340,
+        460,
+        1.1
+      ]
+    },
+    {
+      "text": "Send this to the friend who argues with ChatGPT for two hours straight.",
+      "key": "Send",
+      "visual": {
+        "id": "w",
+        "kind": "context_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    }
+  ]
+}

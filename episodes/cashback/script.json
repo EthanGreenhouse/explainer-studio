@@ -1,0 +1,320 @@
+{
+  "title": "Your cashback is paid by the person behind you",
+  "question": "Where does your cashback come from?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Average combined Visa/Mastercard credit interchange rate was about 2.36% in 2025; merchants paid a record ~$198B in card processing fees in 2025 (Merchant Payments Coalition citing Nilson Report, via CardRates; Bankrate gives 1.5-3.5% all-in).",
+    "Boston Fed, Schuh, Shy & Stavins, 'Who Gains and Who Loses from Credit Card Payments' (2010, revised Aug 2010): because merchants generally don't price differently for card users, each cash-using household pays about $149 a year to card users (each card household receives about $1,133); after rewards, the lowest-income households pay about $21 and the highest-income receive about $750 a year. The data is from the late 2000s.",
+    "Stores raise prices for everyone to cover card fees: this is the study's mechanism (no separate card price); the '+2% on every price' stamp and the $100/$102 totals are illustrations.",
+    "Some gas stations post a lower cash price, and some merchants add card surcharges (legal in most US states): general, widely observed; the $3.29/$3.39 sign and the 3% surcharge are illustrations."
+  ],
+  "beats": [
+    {
+      "text": "You get 2% back on everything you buy. So who's paying for it?",
+      "key": "2% back",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "price": 100
+      },
+      "focus": [
+        500,
+        700,
+        1.15
+      ]
+    },
+    {
+      "text": "It isn't your bank.",
+      "key": "isn't",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        910,
+        130,
+        1.3
+      ]
+    },
+    {
+      "text": "Every time you tap your card, the store pays a fee.",
+      "key": "fee",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "fee": true
+      },
+      "focus": [
+        640,
+        300,
+        1.0
+      ]
+    },
+    {
+      "text": "On a typical credit card, about 2.4%.",
+      "key": "2.4%",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        760,
+        240,
+        1.15
+      ]
+    },
+    {
+      "text": "And that fee is what pays for your rewards.",
+      "key": "rewards",
+      "sfx": "cash@rewards",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "rewards": 2
+      },
+      "focus": [
+        600,
+        500,
+        1.0
+      ]
+    },
+    {
+      "text": "So the store does the obvious thing.",
+      "key": "obvious",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        540,
+        360,
+        1.2
+      ]
+    },
+    {
+      "text": "It raises its prices.",
+      "key": "raises",
+      "sfx": "punch@raises",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "markup": true,
+        "price": 102
+      },
+      "focus": [
+        540,
+        300,
+        1.25
+      ]
+    },
+    {
+      "text": "For everyone.",
+      "key": "everyone",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        400,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "Now imagine the person behind you in line, paying cash.",
+      "key": "cash",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        170,
+        720,
+        1.3
+      ]
+    },
+    {
+      "text": "Same groceries. Same higher price.",
+      "key": "higher price",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        400,
+        500,
+        1.1
+      ]
+    },
+    {
+      "text": "But no fee, and no rewards.",
+      "key": "no rewards",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "cashflow": true
+      },
+      "focus": [
+        170,
+        780,
+        1.25
+      ]
+    },
+    {
+      "text": "Part of what they paid ends up in your cashback.",
+      "key": "your cashback",
+      "sfx": "cash@cashback",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        330,
+        740,
+        1.05
+      ]
+    },
+    {
+      "text": "Economists at the Boston Fed added it up.",
+      "key": "Boston Fed",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "fed": true
+      },
+      "focus": [
+        850,
+        640,
+        1.15
+      ]
+    },
+    {
+      "text": "Each cash-paying household pays card users about $149 a year.",
+      "key": "$149",
+      "sfx": "sting@pays",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        850,
+        640,
+        1.3
+      ]
+    },
+    {
+      "text": "The poorest households pay in. The richest come out about $750 ahead.",
+      "key": "$750",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "rich": true
+      },
+      "focus": [
+        850,
+        720,
+        1.25
+      ]
+    },
+    {
+      "text": "That's also why some gas stations have a cheaper cash price.",
+      "key": "cash price",
+      "sfx": "ding@cash",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "fed": false,
+        "gas": true
+      },
+      "focus": [
+        540,
+        200,
+        1.3
+      ]
+    },
+    {
+      "text": "They're handing you back the fee.",
+      "key": "fee back",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        540,
+        260,
+        1.15
+      ]
+    },
+    {
+      "text": "And why more shops now add a fee when you pay by card.",
+      "key": "add a fee",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "surcharge": true
+      },
+      "focus": [
+        540,
+        330,
+        1.15
+      ]
+    },
+    {
+      "text": "So where does your cashback come from?",
+      "key": "cashback",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world",
+        "gas": false,
+        "surcharge": false
+      },
+      "focus": [
+        540,
+        480,
+        1.0
+      ]
+    },
+    {
+      "text": "From everyone's prices, including the person paying cash.",
+      "key": "everyone's prices",
+      "answer": true,
+      "sfx": "ding@everyone's",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        330,
+        700,
+        1.05
+      ]
+    },
+    {
+      "text": "Your rewards aren't free money. They're everyone else's money.",
+      "key": "everyone else's",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        540,
+        450,
+        1.05
+      ]
+    },
+    {
+      "text": "Send this to the friend who brags about their points.",
+      "key": "Send",
+      "visual": {
+        "id": "c",
+        "kind": "checkout_world"
+      },
+      "focus": [
+        500,
+        700,
+        1.1
+      ]
+    }
+  ]
+}
