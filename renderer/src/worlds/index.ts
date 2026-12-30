@@ -8,6 +8,7 @@ import { FlatteryWorld } from "./flattery";
 import { ContextWorld } from "./context";
 import { CrosswalkWorld } from "./crosswalk";
 import { HubWorld } from "./hub";
+import { PursuitWorld } from "./pursuit";
 import { TrafficWorld } from "./traffic";
 
 export const WORLDS: Record<string, React.FC<VisualProps>> = {
@@ -18,5 +19,6 @@ export const WORLDS: Record<string, React.FC<VisualProps>> = {
   context_world: ContextWorld,
   crosswalk_world: CrosswalkWorld,
   hub_world: HubWorld,
+  pursuit_world: PursuitWorld,
   traffic_world: TrafficWorld,
 };

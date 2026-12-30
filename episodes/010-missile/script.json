@@ -1,0 +1,321 @@
+{
+  "title": "How a missile hits a jet that's dodging",
+  "question": "How does a missile hit a dodging jet?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Proportional navigation: the missile turns at a rate proportional to how fast the line of sight to the target rotates (navigation constant typically about 3-5), which drives the line-of-sight angle toward constant; constant bearing with decreasing range means a collision course (Wikipedia 'Proportional navigation'; 'Constant bearing, decreasing range').",
+    "AIM-9 Sidewinder: prototype first fired successfully in September 1953, AIM-9B in service in 1956; its guidance makes the missile lead the target instead of aiming where it is (US Navy fact file; Smithsonian Air & Space 'Sidewinder'). The script says 'since the 1950s'.",
+    "Outfielders: the gaze heuristic (run so the ball's angle of gaze stays constant) is the textbook description (Gigerenzer; Wikipedia 'Gaze heuristic'). McLeod & Dienes (1996) found fielders keep the rate of change of the gaze angle steady, a refinement; the script says 'keep the ball's angle steady'.",
+    "Sailors: US Inland Navigation Rule 7 says that if the compass bearing of an approaching vessel does not appreciably change, risk of collision shall be deemed to exist (USCG Navigation Rules; WorkBoat).",
+    "'Several times harder' reflects a navigation constant of about 3-5; the simulation uses 4.",
+    "The jet, missile, chase, clock ring, outfielder and ships are a simplified 2D simulation, labeled 'Illustration'. No real speeds or distances are shown."
+  ],
+  "beats": [
+    {
+      "text": "How does a missile hit a jet that's trying to dodge it?",
+      "key": "dodge",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "mode": "chase",
+        "sim": 1.0
+      },
+      "focus": [
+        620,
+        562,
+        1.0
+      ]
+    },
+    {
+      "text": "Aim straight at the jet, and you're always flying at where it was.",
+      "key": "where it was",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 1.6
+      },
+      "focus": [
+        629,
+        490,
+        1.07
+      ]
+    },
+    {
+      "text": "One hard turn, and you sail right past.",
+      "key": "sail right past",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 4.4
+      },
+      "focus": [
+        671,
+        453,
+        1.16
+      ],
+      "sfx": "punch@turn"
+    },
+    {
+      "text": "So the missile doesn't aim at the jet at all.",
+      "key": "doesn't aim",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "mode": "pn",
+        "sim": 0.4
+      },
+      "focus": [
+        620,
+        567,
+        1.0
+      ],
+      "sfx": "sting@aim"
+    },
+    {
+      "text": "It watches one thing: the angle of the line between them.",
+      "key": "angle",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 1.2
+      },
+      "focus": [
+        609,
+        523,
+        1.0
+      ]
+    },
+    {
+      "text": "If that angle never changes while the gap shrinks, they're on a collision course.",
+      "key": "collision course",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 2.2
+      },
+      "focus": [
+        587,
+        457,
+        1.12
+      ]
+    },
+    {
+      "text": "Imagine you're the missile, and the jet sits at your one o'clock.",
+      "key": "one o'clock",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "clock": true,
+        "sim": 2.6
+      },
+      "focus": [
+        560,
+        382,
+        1.34
+      ]
+    },
+    {
+      "text": "Keep it at one o'clock, and you will meet it.",
+      "key": "meet it",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 3.0
+      },
+      "focus": [
+        549,
+        348,
+        1.43
+      ]
+    },
+    {
+      "text": "Now the jet breaks hard.",
+      "key": "breaks hard",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "clock": false,
+        "sim": 3.55
+      },
+      "focus": [
+        538,
+        318,
+        1.54
+      ],
+      "sfx": "punch@breaks"
+    },
+    {
+      "text": "The angle starts to slide.",
+      "key": "slide",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 3.9
+      },
+      "focus": [
+        526,
+        278,
+        1.6
+      ]
+    },
+    {
+      "text": "So the missile turns several times harder than the angle moved.",
+      "key": "several times harder",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 4.4
+      },
+      "focus": [
+        532,
+        262,
+        1.6
+      ]
+    },
+    {
+      "text": "Until the angle freezes again.",
+      "key": "freezes",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 4.85
+      },
+      "focus": [
+        577,
+        255,
+        1.6
+      ]
+    },
+    {
+      "text": "Frozen angle, shrinking gap. Every time.",
+      "key": "Every time",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 5.4
+      },
+      "focus": [
+        626,
+        264,
+        1.6
+      ],
+      "sfx": "punch@Every"
+    },
+    {
+      "text": "Engineers call it proportional navigation, and the Sidewinder missile has used it since the 1950s.",
+      "key": "1950s",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "source": true
+      },
+      "focus": [
+        560,
+        520,
+        1.0
+      ]
+    },
+    {
+      "text": "That's also how outfielders catch a fly ball.",
+      "key": "fly ball",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "mode": "ball",
+        "source": false,
+        "sim": 0.35
+      },
+      "focus": [
+        560,
+        760,
+        1.0
+      ]
+    },
+    {
+      "text": "They don't calculate where it lands. They run to keep the ball's angle steady.",
+      "key": "angle steady",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 1.0
+      },
+      "focus": [
+        640,
+        860,
+        1.25
+      ]
+    },
+    {
+      "text": "And it's why sailors are taught to watch for a ship that holds the same bearing.",
+      "key": "same bearing",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "mode": "sea",
+        "sim": 5.0
+      },
+      "focus": [
+        680,
+        660,
+        1.1
+      ]
+    },
+    {
+      "text": "If it isn't sliding across your view, it's coming for you.",
+      "key": "coming for you",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "sim": 8.6
+      },
+      "focus": [
+        620,
+        560,
+        1.3
+      ]
+    },
+    {
+      "text": "So how does a missile hit a dodging jet?",
+      "key": "dodging jet",
+      "visual": {
+        "id": "p",
+        "kind": "pursuit_world",
+        "mode": "pn",
+        "sim": 5.4
+      },
+      "focus": [
+        620,
+        545,
+        1.0
+      ]
+    },
+    {
+      "text": "It never chases the jet. It freezes one angle until the gap is gone.",
+      "key": "freezes one angle",
+      "visual": {
+        "id": "ans",
+        "kind": "slam",
+        "text": "FREEZE\nTHE ANGLE",
+        "color": "#fbbf24"
+      },
+      "sfx": "ding@freezes",
+      "answer": true
+    },
+    {
+      "text": "Send this to the friend who thinks they're unbeatable at dodgeball.",
+      "key": "Send",
+      "visual": {
+        "id": "p2",
+        "kind": "pursuit_world",
+        "mode": "pn",
+        "sim": 5.4
+      },
+      "focus": [
+        620,
+        545,
+        1.0
+      ]
+    }
+  ]
+}

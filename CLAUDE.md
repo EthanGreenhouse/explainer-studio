@@ -2,7 +2,7 @@
 
 How it fits together and the `script.json` format: `README.md`.
 
-- Make an episode: `PYTHONUTF8=1 .venv/Scripts/python.exe -m explainer finished/<slug>` (run it in the background).
+- Make an episode: `PYTHONUTF8=1 .venv/Scripts/python.exe -m explainer episodes/<slug>` (run it in the background).
 - Check visual changes by eye: render, then look at frames (`ffmpeg ... -vf fps=1,tile=...`).
 - Writing a script (from 10M-view explainers in `Examples/` and research on explainers):
   - Open on a contradiction the viewer has lived ("reacts to a light brush, ignores a pen pressed hard"), then

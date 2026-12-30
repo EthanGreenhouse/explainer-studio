@@ -4,7 +4,7 @@ Animated vertical explainers (1080x1920): captions on top and one visual at a ti
 the next instead of cutting).
 
 ```
-finished/<slug>/script.json  ->  Kokoro voice + word timings  ->  Remotion  ->  finished/<slug>/video.mp4
+episodes/<slug>/script.json  ->  Kokoro voice + word timings  ->  Remotion  ->  finished/<slug>.mp4
 ```
 
 ## Make an episode
@@ -42,7 +42,8 @@ $env:PYTHONUTF8=1; .venv\Scripts\python.exe -m explainer episodes\textbook-300
 | `explainer/` | `python -m explainer`: voice (`voice.py`), TTS, number words, word alignment, loudness (`audio/`) |
 | `renderer/src/` | Remotion: `ExplainerShort.tsx` (layout, transitions), `visuals.tsx`, `Captions.tsx`, `timeline.ts` |
 | `renderer/public/sfx/` | music bed and transition whoosh |
-| `finished/` | one folder per episode (`script.json`, `caption.txt`, `cover.png`; the video is not in git) |
+| `episodes/` | one folder per episode (`script.json`) |
+| `finished/` | what gets posted: `<slug>.mp4`, `<slug>-cover.png` and one `captions.txt` (videos are not in git) |
 
 ## Setup (Windows)
 
