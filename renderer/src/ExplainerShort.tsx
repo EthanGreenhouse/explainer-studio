@@ -3,7 +3,10 @@ import { AbsoluteFill, Composition, Easing, Html5Audio, Sequence, interpolate, s
 import { Captions } from "./Captions";
 import { chunks, cues, question, segments, type Script, type Segment, type Timing } from "./timeline";
 import { C, FONT, ease, pop } from "./ui";
-import { VISUALS } from "./visuals";
+import { VISUALS as BASE_VISUALS } from "./visuals";
+import { WORLDS } from "./worlds";
+
+const VISUALS = { ...BASE_VISUALS, ...WORLDS };
 
 // The explainer short: captions on top, one visual at a time below them. Something changes on every beat: a new
 // visual flies in, or the camera moves to another part of the current one with a small punch-in. The camera also

@@ -7,16 +7,24 @@ import type { Segment } from "./timeline";
 // word is spoken, so things land on the word. Everything idles in motion (float, sway, pulse) so nothing freezes.
 
 export type VisualProps = { seg: Segment; t: number };
-const hit = (seg: Segment, i: number) => seg.hits[i] ?? seg.steps[i] ?? 99;
-const at = (seg: Segment, i: number) => seg.steps[i] ?? 99;
-const float = (t: number, k = 1, ph = 0) => Math.sin(t * 1.7 + ph) * 9 * k;
-const shake = (t: number, from: number, k = 14) => (t > from ? Math.sin((t - from) * 70) * k * Math.max(0, 1 - (t - from) * 4) : 0);
+/** The beat in effect at local time t, with the merged visual state up to it and up to the beat before it. */
+export function beatState(seg: Segment, t: number): { i: number; cur: Record<string, any>; prev: Record<string, any> } {
+  let i = 0;
+  while (i + 1 < seg.steps.length && t >= (seg.steps[i + 1] ?? 99) - 0.05) i++;
+  const merged = (n: number) => Object.assign({}, ...seg.stepProps.slice(0, n + 1)) as Record<string, any>;
+  return { i, cur: merged(i), prev: i > 0 ? merged(i - 1) : merged(i) };
+}
 
-const Center: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const hit = (seg: Segment, i: number) => seg.hits[i] ?? seg.steps[i] ?? 99;
+export const at = (seg: Segment, i: number) => seg.steps[i] ?? 99;
+export const float = (t: number, k = 1, ph = 0) => Math.sin(t * 1.7 + ph) * 9 * k;
+export const shake = (t: number, from: number, k = 14) => (t > from ? Math.sin((t - from) * 70) * k * Math.max(0, 1 - (t - from) * 4) : 0);
+
+export const Center: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...style }}>{children}</div>
 );
 
-const Rays: React.FC<{ t: number; color: string; k?: number }> = ({ t, color, k = 1 }) => (
+export const Rays: React.FC<{ t: number; color: string; k?: number }> = ({ t, color, k = 1 }) => (
   <svg width={1600} height={1600} viewBox="-800 -800 1600 1600" style={{ position: "absolute", left: -260, top: -350, opacity: 0.16 * k, transform: `rotate(${t * 12}deg)` }}>
     {Array.from({ length: 18 }, (_, i) => (
       <polygon key={i} points="0,0 -60,-800 60,-800" fill={color} transform={`rotate(${i * 20})`} />
@@ -24,7 +32,7 @@ const Rays: React.FC<{ t: number; color: string; k?: number }> = ({ t, color, k 
   </svg>
 );
 
-const Stamp: React.FC<{ text: string; k: number; color?: string; style?: React.CSSProperties }> = ({ text, k, color = C.red, style }) =>
+export const Stamp: React.FC<{ text: string; k: number; color?: string; style?: React.CSSProperties }> = ({ text, k, color = C.red, style }) =>
   k <= 0 ? null : (
     <div
       style={{
@@ -48,7 +56,7 @@ const Stamp: React.FC<{ text: string; k: number; color?: string; style?: React.C
     </div>
   );
 
-const Tag: React.FC<{ text: string; color: string; k: number; t: number }> = ({ text, color, k, t }) => (
+export const Tag: React.FC<{ text: string; color: string; k: number; t: number }> = ({ text, color, k, t }) => (
   <div
     style={{
       position: "absolute",
@@ -283,7 +291,7 @@ const CompareBars: React.FC<VisualProps> = ({ seg, t }) => {
 };
 
 // ---------------------------------------------------------------- who picks / who pays
-const Person: React.FC<{ color: string; cap?: boolean }> = ({ color, cap }) => (
+export const Person: React.FC<{ color: string; cap?: boolean }> = ({ color, cap }) => (
   <svg width={140} height={140} viewBox="0 0 120 120">
     <circle cx={60} cy={60} r={58} fill={`${color}22`} stroke={`${color}aa`} strokeWidth={3} />
     <circle cx={60} cy={48} r={20} fill={color} />
@@ -292,7 +300,7 @@ const Person: React.FC<{ color: string; cap?: boolean }> = ({ color, cap }) => (
   </svg>
 );
 
-const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; k: number; color: string; label: string; dashed?: boolean; t: number }> = ({ x1, y1, x2, y2, k, color, label, dashed, t }) => {
+export const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; k: number; color: string; label: string; dashed?: boolean; t: number }> = ({ x1, y1, x2, y2, k, color, label, dashed, t }) => {
   const x = lerp(x1, x2, k);
   const y = lerp(y1, y2, k);
   const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
@@ -548,7 +556,7 @@ const Follow: React.FC<VisualProps> = ({ t }) => {
 };
 
 // ---------------------------------------------------------------- phones: you and a friend, same item, different prices
-const Phone: React.FC<{ children: React.ReactNode; tilt: number; t: number; ph: number }> = ({ children, tilt, t, ph }) => (
+export const Phone: React.FC<{ children: React.ReactNode; tilt: number; t: number; ph: number }> = ({ children, tilt, t, ph }) => (
   <div style={{ perspective: 1800, transform: `translateY(${float(t, 0.8, ph)}px)` }}>
     <div style={{ width: 400, height: 790, borderRadius: 66, background: "#08080a", border: "3px solid #3a3a46", padding: 14, boxSizing: "border-box", boxShadow: "0 40px 90px rgba(0,0,0,0.7)", transform: `rotateY(${tilt + Math.sin(t * 0.9 + ph) * 3}deg)` }}>
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 52, overflow: "hidden", background: "linear-gradient(180deg,#17171d,#0f0f13)", fontFamily: FONT, color: C.text }}>
@@ -560,7 +568,7 @@ const Phone: React.FC<{ children: React.ReactNode; tilt: number; t: number; ph: 
   </div>
 );
 
-const Skeleton: React.FC<{ w: number; t: number }> = ({ w, t }) => (
+export const Skeleton: React.FC<{ w: number; t: number }> = ({ w, t }) => (
   <div style={{ width: w, height: 70, borderRadius: 14, background: `linear-gradient(90deg,#24242c ${((t * 80) % 200) - 60}%,#33333d ${((t * 80) % 200) - 30}%,#24242c ${(t * 80) % 200}%)` }} />
 );
 
