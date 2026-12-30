@@ -12,3 +12,5 @@ episodes/*/*.mp4
 Examples/
 # local Claude Code settings
 .claude/settings.local.json
+# premise list (working notes, not code)
+premises.md
