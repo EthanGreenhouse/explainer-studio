@@ -39,3 +39,7 @@ def test_align_spreads_words_without_timings():
     out = align.align_to_script(script, [], 3.0)
     assert [w for w, _, _ in out] == ["one", "two", "three"]
     assert out[0][1] == 0 and out[-1][2] <= 3.0
+
+
+def test_prices_with_cents_are_said_like_prices():
+    assert normalize.spoken_text(normalize.to_spoken("$69.99 then $148")) == "sixty nine ninety nine then one hundred forty eight dollars"

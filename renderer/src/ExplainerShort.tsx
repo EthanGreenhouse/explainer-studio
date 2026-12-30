@@ -22,7 +22,7 @@ const EXIT = 0.28;
 const ZOOM: Record<string, number> = {
   book: 1.3, counter: 1, number: 1, slam: 1, timeline: 1, edition_drop: 1.15, compare: 1.1,
   compare_bars: 1.2, who_pays: 1.05, share_grid: 1.3, access_code: 1.15, tuition_bill: 1.2, checklist: 1.1, follow: 1.4,
-  phones: 1.12, data_web: 1.05, term: 1.05, doc: 1.12, list: 1.3,
+  phones: 1.12, data_web: 1.05, term: 1.05, doc: 1.12, list: 1.3, price_world: 1.0,
 };
 const SFX: Record<string, { file: string; volume: number }> = {
   whoosh: { file: "whoosh.wav", volume: 0.3 },

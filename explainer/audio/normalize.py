@@ -100,7 +100,12 @@ def _speak_token(token: str, pron: dict[str, str]) -> str:
             words = _ordinal(words)
         if m["pct"]:
             words += " percent"
-        if m["cur"]:
+        cents = re.fullmatch(r"([\d,]+)\.(\d\d)", m["num"])
+        if m["cur"] and cents and not (m["suf"] or m["pct"]):
+            # "$69.99" -> "sixty nine ninety nine", the way prices are said aloud
+            c = int(cents[2])
+            words = _number_words(cents[1]) + " " + ("oh " + _ONES[c] if 0 < c < 10 else int_to_words(c) if c else "even")
+        elif m["cur"]:
             unit = {"$": "dollars", "£": "pounds", "€": "euros"}[m["cur"]]
             words += " " + unit
         return words + m["tail"]

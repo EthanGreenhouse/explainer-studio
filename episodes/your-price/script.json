@@ -1,249 +1,320 @@
 {
-  "title": "Your phone might be charging you more",
+  "title": "Why the app charged more inside the store",
   "voice": "am_michael",
   "speed": 1.25,
   "facts_to_check": [
-    "Oct 2026: the FTC ordered nine companies (Lyft, Uber, Target, Walmart, DoorDash, Instacart, Delta, United, JetBlue) to explain whether they use personal data to set prices (Engadget, Fox Business).",
-    "FTC surveillance-pricing study (preliminary findings, Jan 2025): pricing tools offered to retailers can use data such as location, browsing, mouse movements and items left in a cart.",
+    "KARE 11 (Minneapolis), Feb 2019: a viewer saw an electric razor at $69.99 in the Target app in the parking lot and paid $99.99 inside; in KARE's test 4 of 10 products cost more once inside, a Dyson vacuum +$148.",
+    "Target then changed the app to label prices as 'online' or 'in-store'; it said the app shows in-store prices in the store and online prices elsewhere (KARE 11, MPR, Fox Business).",
+    "The 'online the price has to fight' reasoning is our explanation of why stores price this way, not Target's stated reason.",
     "WSJ, 2012: Staples' website showed different prices by ZIP code; Orbitz showed Mac users pricier hotels first.",
-    "New York's Algorithmic Pricing Disclosure Act requires the notice 'This price was set by an algorithm using your personal data.'",
-    "2026: New Jersey banned personalized algorithmic pricing by grocery stores and grocery delivery apps; Maryland and Connecticut passed grocery or retail bans.",
-    "Some companies deny it: Instacart says it does not and will not; JetBlue says every customer sees the same fares.",
-    "The $412 vs $289 flight is an illustration, not a measured case."
+    "Abandoned-cart discount messages are a common retail practice (general claim, no single source).",
+    "Oct 2026: the FTC ordered nine companies, Target among them, to explain whether they use personal data to set prices (Engadget, Fox Business)."
   ],
   "beats": [
     {
-      "text": "You and your friend check the same flight.",
-      "key": "same flight",
+      "text": "In the parking lot, this razor was $69.99 in the Target app.",
+      "key": "$69.99",
       "visual": {
-        "id": "ph1",
-        "kind": "phones",
-        "app": "FLIGHTS",
-        "item": "Boston → Miami",
-        "sub": "Fri, Jan 16 · 1 adult",
-        "diff": "+$123, same seat",
-        "you": {
-          "label": "You",
-          "price": "$412"
-        },
-        "friend": {
-          "label": "Your friend",
-          "price": "$289"
-        }
-      }
-    },
-    {
-      "text": "Same seat. Same second.",
-      "key": "Same second",
-      "visual": {
-        "id": "ph1",
-        "kind": "phones"
+        "id": "w1",
+        "kind": "price_world",
+        "app": "STORE APP",
+        "item": "Electric razor",
+        "price": 69.99,
+        "you": "lot"
       },
       "focus": [
-        280,
-        380,
-        1.3
-      ]
-    },
-    {
-      "text": "Your price is higher.",
-      "key": "higher",
-      "sfx": "punch@higher",
-      "visual": {
-        "id": "ph1",
-        "kind": "phones",
-        "reveal": true
-      },
-      "focus": [
-        540,
-        420,
-        1.0
-      ]
-    },
-    {
-      "text": "Your phone told on you.",
-      "key": "told on you",
-      "sfx": "scratch@told",
-      "visual": {
-        "id": "ph1",
-        "kind": "phones",
-        "leak": true
-      },
-      "focus": [
-        280,
-        330,
-        1.3
-      ]
-    },
-    {
-      "text": "Here are three things it can see,",
-      "key": "three things",
-      "visual": {
-        "id": "three",
-        "kind": "slam",
-        "text": "3 THINGS"
-      }
-    },
-    {
-      "text": "and the last one is the creepiest.",
-      "key": "creepiest",
-      "sfx": "sting@creepiest",
-      "visual": {
-        "id": "tease",
-        "kind": "list",
-        "title": "What your phone gives away",
-        "items": [
-          {
-            "label": "1.",
-            "badge": "???",
-            "color": "#8b8b96"
-          },
-          {
-            "label": "2.",
-            "badge": "???",
-            "color": "#8b8b96"
-          },
-          {
-            "label": "3.",
-            "badge": "the creepiest",
-            "color": "#ef4444",
-            "step": 0
-          }
-        ]
-      },
-      "focus": [
-        540,
-        560,
+        700,
+        340,
         1.15
       ]
     },
     {
-      "text": "It's called surveillance pricing.",
-      "key": "surveillance pricing",
+      "text": "Walk inside, open the same app,",
+      "key": "inside",
       "visual": {
-        "id": "term",
-        "kind": "term",
-        "word": "surveillance pricing",
-        "def": "a price set for you, from data about you"
-      }
-    },
-    {
-      "text": "One: where you are.",
-      "key": "where",
-      "sfx": "pop@where",
-      "visual": {
-        "id": "web",
-        "kind": "data_web",
-        "from": 289,
-        "to": 412,
-        "chip": "Your ZIP code"
+        "id": "w1",
+        "kind": "price_world",
+        "you": "store"
       },
       "focus": [
-        380,
+        430,
         300,
-        1.2
+        1.35
       ]
     },
     {
-      "text": "Staples once showed different prices by ZIP code.",
-      "key": "ZIP code",
+      "text": "and it's $99.99.",
+      "key": "$99.99",
+      "sfx": "punch@$99.99",
       "visual": {
-        "id": "web",
-        "kind": "data_web",
-        "note": "Staples, 2012"
+        "id": "w1",
+        "kind": "price_world",
+        "price": 99.99
       },
       "focus": [
-        380,
+        820,
         300,
-        1.2
+        1.45
       ]
     },
     {
-      "text": "Two: what you're using.",
-      "key": "using",
+      "text": "Same razor. Same app. Different spot.",
+      "key": "Different spot",
       "visual": {
-        "id": "web",
-        "kind": "data_web",
-        "chip": "Your device"
-      },
-      "focus": [
-        700,
-        300,
-        1.2
-      ]
-    },
-    {
-      "text": "Orbitz showed Mac users pricier hotels first.",
-      "key": "pricier",
-      "visual": {
-        "id": "mac",
-        "kind": "compare",
-        "left": "$",
-        "right": "$$$",
-        "same": false,
-        "leftLabel": "PC: shown first",
-        "rightLabel": "Mac: shown first"
-      }
-    },
-    {
-      "text": "Three, the creepiest:",
-      "key": "creepiest",
-      "sfx": "sting@creepiest",
-      "visual": {
-        "id": "web2",
-        "kind": "data_web",
-        "from": 289,
-        "to": 412,
-        "pre": [
-          "Your ZIP code",
-          "Your device"
-        ]
-      }
-    },
-    {
-      "text": "how you move your mouse,",
-      "key": "mouse",
-      "visual": {
-        "id": "web2",
-        "kind": "data_web",
-        "chip": "Your mouse moves"
-      },
-      "focus": [
-        380,
-        640,
-        1.2
-      ]
-    },
-    {
-      "text": "and what you leave in your cart.",
-      "key": "cart",
-      "visual": {
-        "id": "web2",
-        "kind": "data_web",
-        "chip": "Your cart"
-      },
-      "focus": [
-        700,
-        640,
-        1.2
-      ]
-    },
-    {
-      "text": "The FTC found pricing tools can use all of it.",
-      "key": "all of it",
-      "sfx": "cash@all",
-      "visual": {
-        "id": "web2",
-        "kind": "data_web"
+        "id": "w1",
+        "kind": "price_world"
       },
       "focus": [
         540,
-        455,
+        450,
         1.0
       ]
     },
     {
-      "text": "In October, it ordered nine companies to explain themselves.",
+      "text": "A Minneapolis TV station caught this in 2019.",
+      "key": "2019",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "pill": "KARE 11 investigation, 2019"
+      },
+      "focus": [
+        400,
+        220,
+        1.2
+      ]
+    },
+    {
+      "text": "A Dyson vacuum jumped $148.",
+      "key": "$148",
+      "sfx": "cash@$148",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "pill": "Dyson vacuum: +$148 inside"
+      },
+      "focus": [
+        400,
+        220,
+        1.2
+      ]
+    },
+    {
+      "text": "So what changed? Not the razor.",
+      "key": "Not",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        820,
+        300,
+        1.3
+      ]
+    },
+    {
+      "text": "Where you were standing.",
+      "key": "standing",
+      "sfx": "sting@standing",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        430,
+        330,
+        1.6
+      ]
+    },
+    {
+      "text": "The app checks your location,",
+      "key": "location",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "chip": "Location: in the store"
+      },
+      "focus": [
+        780,
+        700,
+        1.25
+      ]
+    },
+    {
+      "text": "and shows one price on the road, and another in the store.",
+      "key": "another",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "priceLabel": "in-store price"
+      },
+      "focus": [
+        700,
+        450,
+        1.05
+      ]
+    },
+    {
+      "text": "Imagine you're on your couch, comparing three websites.",
+      "key": "comparing",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "you": "home",
+        "price": 69.99,
+        "priceLabel": "online price",
+        "tabs": true
+      },
+      "focus": [
+        360,
+        520,
+        1.2
+      ]
+    },
+    {
+      "text": "Too expensive? One tap, and you're gone.",
+      "key": "gone",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        300,
+        450,
+        1.35
+      ]
+    },
+    {
+      "text": "So online, the price has to fight.",
+      "key": "fight",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        820,
+        300,
+        1.35
+      ]
+    },
+    {
+      "text": "But once you've driven to the store,",
+      "key": "driven",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "you": "store",
+        "tabs": false
+      },
+      "focus": [
+        500,
+        420,
+        1.1
+      ]
+    },
+    {
+      "text": "you're not leaving over thirty dollars.",
+      "key": "thirty dollars",
+      "sfx": "cash@thirty",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "price": 99.99,
+        "priceLabel": "in-store price"
+      },
+      "focus": [
+        820,
+        300,
+        1.4
+      ]
+    },
+    {
+      "text": "Your location told the app which shopper you are.",
+      "key": "which shopper",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        790,
+        700,
+        1.3
+      ]
+    },
+    {
+      "text": "And location is just one signal.",
+      "key": "one signal",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        700,
+        520,
+        1.0
+      ]
+    },
+    {
+      "text": "Staples showed different prices by ZIP code.",
+      "key": "ZIP code",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "chip": "Your ZIP code",
+        "note": "Staples, 2012"
+      },
+      "focus": [
+        790,
+        720,
+        1.3
+      ]
+    },
+    {
+      "text": "Orbitz showed Mac users pricier hotels first.",
+      "key": "Mac",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "chip": "Your device",
+        "note": "Orbitz, 2012"
+      },
+      "focus": [
+        790,
+        740,
+        1.3
+      ]
+    },
+    {
+      "text": "That's also why a coupon pops up right after you leave something in your cart.",
+      "key": "coupon",
+      "sfx": "ding@coupon",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world",
+        "chip": "Your cart",
+        "notify": "Still thinking? Here's 10% off."
+      },
+      "focus": [
+        820,
+        300,
+        1.35
+      ]
+    },
+    {
+      "text": "The app guessed you needed a push.",
+      "key": "push",
+      "visual": {
+        "id": "w1",
+        "kind": "price_world"
+      },
+      "focus": [
+        700,
+        480,
+        1.0
+      ]
+    },
+    {
+      "text": "In October, the FTC ordered nine companies to explain how they set prices.",
       "key": "nine companies",
       "sfx": "punch@nine",
       "visual": {
@@ -265,199 +336,59 @@
       }
     },
     {
-      "text": "Some say they don't do it.",
-      "key": "don't",
-      "sfx": "punch@don't",
+      "text": "Target is one of them.",
+      "key": "Target",
+      "sfx": "punch@target",
       "visual": {
         "id": "ftc",
         "kind": "doc",
-        "stamp": "SOME DENY IT"
+        "highlight": "Target"
       }
     },
     {
-      "text": "But some states aren't waiting.",
-      "key": "aren't waiting",
+      "text": "So the price on your screen isn't just about the product.",
+      "key": "isn't",
       "visual": {
-        "id": "states",
-        "kind": "list",
-        "title": "New rules",
-        "items": [
-          {
-            "label": "New York",
-            "badge": "must tell you",
-            "color": "#3b82f6",
-            "step": 1
-          }
-        ]
-      }
-    },
-    {
-      "text": "New York now makes apps tell you:",
-      "key": "New York",
-      "sfx": "ding@york",
-      "visual": {
-        "id": "states",
-        "kind": "list"
+        "id": "w2",
+        "kind": "price_world",
+        "app": "STORE APP",
+        "item": "Electric razor",
+        "price": 99.99,
+        "you": "store",
+        "priceLabel": "in-store price",
+        "base": 69.99
       },
       "focus": [
-        540,
-        470,
-        1.2
-      ]
-    },
-    {
-      "text": "This price was set by an algorithm using your personal data.",
-      "key": "personal data",
-      "visual": {
-        "id": "ph2",
-        "kind": "phones",
-        "revealed": true,
-        "app": "FLIGHTS",
-        "item": "Boston → Miami",
-        "sub": "Fri, Jan 16 · 1 adult",
-        "you": {
-          "label": "You",
-          "price": "$412"
-        },
-        "friend": {
-          "label": "Your friend",
-          "price": "$289"
-        },
-        "banner": "This price was set by an algorithm using your personal data."
-      },
-      "focus": [
-        280,
-        300,
-        1.35
-      ]
-    },
-    {
-      "text": "New Jersey banned it at the grocery store.",
-      "key": "banned",
-      "sfx": "ding@banned",
-      "visual": {
-        "id": "states2",
-        "kind": "list",
-        "title": "New rules",
-        "items": [
-          {
-            "label": "New York",
-            "badge": "must tell you",
-            "color": "#3b82f6"
-          },
-          {
-            "label": "New Jersey",
-            "badge": "banned at grocery",
-            "color": "#22c55e",
-            "step": 0
-          },
-          {
-            "label": "Maryland",
-            "badge": "banned",
-            "color": "#22c55e",
-            "step": 1
-          },
-          {
-            "label": "Connecticut",
-            "badge": "banned",
-            "color": "#22c55e",
-            "step": 1
-          }
-        ]
-      },
-      "focus": [
-        540,
-        520,
-        1.15
-      ]
-    },
-    {
-      "text": "So did Maryland and Connecticut.",
-      "key": "Maryland",
-      "visual": {
-        "id": "states2",
-        "kind": "list"
-      },
-      "focus": [
-        540,
-        620,
-        1.15
-      ]
-    },
-    {
-      "text": "So before you buy,",
-      "key": "before",
-      "visual": {
-        "id": "tips",
-        "kind": "checklist",
-        "title": "Before you buy",
-        "items": [
-          "Check logged out",
-          "Try another device",
-          "Ask a friend"
-        ]
-      }
-    },
-    {
-      "text": "check logged out,",
-      "key": "logged out",
-      "sfx": "ding@logged",
-      "visual": {
-        "id": "tips",
-        "kind": "checklist"
-      },
-      "focus": [
-        540,
+        700,
         400,
         1.15
       ]
     },
     {
-      "text": "try another device,",
-      "key": "another device",
-      "sfx": "ding@another",
+      "text": "It's about where you are, and who the app thinks you are.",
+      "key": "who",
       "visual": {
-        "id": "tips",
-        "kind": "checklist"
+        "id": "w2",
+        "kind": "price_world"
       },
       "focus": [
-        540,
         500,
-        1.15
-      ]
-    },
-    {
-      "text": "and ask a friend to check the same thing.",
-      "key": "friend",
-      "sfx": "ding@friend",
-      "visual": {
-        "id": "tips",
-        "kind": "checklist"
-      },
-      "focus": [
-        540,
-        450,
+        380,
         1.0
       ]
     },
     {
-      "text": "Like this.",
-      "key": "Like",
+      "text": "Send this to the friend who always checks prices in the store.",
+      "key": "Send",
       "visual": {
-        "id": "ph3",
-        "kind": "phones",
-        "app": "FLIGHTS",
-        "item": "Boston → Miami",
-        "sub": "Fri, Jan 16 · 1 adult",
-        "you": {
-          "label": "You",
-          "price": "$412"
-        },
-        "friend": {
-          "label": "Your friend",
-          "price": "$289"
-        }
-      }
+        "id": "w2",
+        "kind": "price_world"
+      },
+      "focus": [
+        820,
+        300,
+        1.3
+      ]
     }
   ]
 }

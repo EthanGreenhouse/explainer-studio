@@ -705,8 +705,10 @@ const Doc: React.FC<VisualProps> = ({ seg, t }) => {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginTop: 34 }}>
               {names.map((n, i) => {
                 const k = pop(t, start + i * 0.07, 0.3);
+                const hi = seg.stepProps.findIndex((s) => s.highlight === n);
+                const glow = hi >= 0 ? ease(t, hit(seg, hi) - 0.05, 0.25) : 0;
                 return (
-                  <div key={n} style={{ transform: `scale(${k})`, opacity: Math.min(1, k * 2), padding: "18px 0", borderRadius: 16, background: "#1f1f27", border: `2px solid ${C.line}`, textAlign: "center", fontSize: 34, fontWeight: 800 }}>
+                  <div key={n} style={{ transform: `scale(${k * (1 + 0.12 * glow)})`, opacity: Math.min(1, k * 2), padding: "18px 0", borderRadius: 16, background: glow > 0.5 ? "#3a1212" : "#1f1f27", border: `2px solid ${glow > 0.5 ? C.red : C.line}`, boxShadow: glow > 0.5 ? "0 0 40px rgba(239,68,68,0.5)" : "none", textAlign: "center", fontSize: 34, fontWeight: 800 }}>
                     {n}
                   </div>
                 );
@@ -745,7 +747,157 @@ const ListV: React.FC<VisualProps> = ({ seg, t }) => {
   );
 };
 
+// ---------------------------------------------------------------- price world: one scene for a whole episode.
+// A tilted street map (home, road, store) with "you" moving on it, your phone with the live price beside it, and a
+// pricing panel that collects the signals the app reads. Each beat only states what changes (carried forward):
+// you: "home" | "store", price, priceLabel, tabs, notify; chip/note and pill accumulate.
+const ROUTE: [number, number][] = [[190, 700], [190, 520], [430, 520], [430, 330]];
+function along(u: number): [number, number] {
+  const seg = Math.min(ROUTE.length - 2, Math.floor(u * (ROUTE.length - 1)));
+  const k = u * (ROUTE.length - 1) - seg;
+  const [a, b] = [ROUTE[seg], ROUTE[seg + 1]];
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+}
+
+const PriceWorld: React.FC<VisualProps> = ({ seg, t }) => {
+  let i = 0;
+  while (i + 1 < seg.steps.length && t >= at(seg, i + 1) - 0.05) i++;
+  const stateAt = (n: number) => Object.assign({}, ...seg.stepProps.slice(0, n + 1)) as Record<string, any>;
+  const cur = stateAt(i);
+  const prev = i > 0 ? stateAt(i - 1) : cur;
+  const base: number = seg.props.base ?? seg.props.price;
+  // you: eases along the route over ~1 s from the beat start
+  const uOf = (s: Record<string, any>) => ({ home: 0, road: 0.5, lot: 0.82, store: 1 } as Record<string, number>)[s.you] ?? 0;
+  const u = lerp(uOf(prev), uOf(cur), ease(t, at(seg, i), 1.0));
+  const [yx, yy] = along(u);
+  // price: rolls to its new value on the key word
+  const pk = ease(t, hit(seg, i) - 0.05, 0.45);
+  const price = lerp(prev.price ?? base, cur.price ?? base, pk);
+  const up = price > base + 0.5;
+  // signals and source pills accumulate across beats
+  const chips: { text: string; note?: string; at: number }[] = [];
+  const pills: { text: string; at: number }[] = [];
+  seg.stepProps.forEach((s, n) => {
+    if (s.chip) chips.push({ text: s.chip, note: s.note, at: hit(seg, n) - 0.1 });
+    if (s.pill) pills.push({ text: s.pill, at: hit(seg, n) - 0.1 });
+  });
+  const engine = seg.stepProps.findIndex((s) => s.chip);
+  const tabs = cur.tabs ? pop(t, hit(seg, seg.stepProps.findIndex((s) => s.tabs)) - 0.1) : 0;
+  const ni = seg.stepProps.findIndex((s) => s.notify);
+  const notify = ni >= 0 && i >= ni ? ease(t, hit(seg, ni) - 0.1, 0.4) : 0;
+  const pulse = 1 + 0.25 * Math.abs(Math.sin(t * 3));
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      {/* the map */}
+      <div style={{ position: "absolute", left: -40, top: 30, perspective: 1600 }}>
+        <svg width={900} height={860} viewBox="0 0 900 860" style={{ transform: `rotateX(26deg) rotateZ(${-8 + Math.sin(t * 0.25) * 2}deg)`, transformOrigin: "50% 60%", overflow: "visible" }}>
+          <rect x={0} y={0} width={900} height={860} rx={40} fill="#14203a" />
+          {Array.from({ length: 6 }, (_, r) =>
+            Array.from({ length: 5 }, (_, c) => <rect key={`${r}${c}`} x={30 + c * 175} y={30 + r * 140} width={150} height={115} rx={14} fill="#1c2a4d" />),
+          )}
+          {[[0, 170], [1, 450], [2, 660]].map(([n, y]) => {
+            const x = ((t * (90 + n * 30) + n * 300) % 1000) - 50;
+            return <rect key={n} x={n % 2 ? 900 - x : x} y={y - 9} width={46} height={22} rx={8} fill={["#f59e0b", "#60a5fa", "#f472b6"][n]} opacity={0.9} />;
+          })}
+          {Array.from({ length: 6 }, (_, r) =>
+            Array.from({ length: 5 }, (_, c) => (Math.sin(r * 7 + c * 3) > 0.3 ? <rect key={`w${r}${c}`} x={60 + c * 175} y={55 + r * 140} width={18} height={14} rx={3} fill="#fde68a" opacity={0.35 + 0.25 * Math.sin(t * 2 + r + c)} /> : null)),
+          )}
+          <polyline points={ROUTE.map((p) => p.join(",")).join(" ")} fill="none" stroke="#2b3a63" strokeWidth={34} strokeLinejoin="round" strokeLinecap="round" />
+          <polyline points={ROUTE.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.blue} strokeWidth={6} strokeDasharray="16 18" strokeDashoffset={-t * 50} opacity={0.8} />
+          {/* home */}
+          <g transform="translate(190 740)">
+            <rect x={-70} y={-40} width={140} height={90} rx={10} fill="#3b4a73" />
+            <polygon points="-85,-38 0,-105 85,-38" fill="#5468a0" />
+            <rect x={-18} y={5} width={36} height={45} rx={6} fill="#fbbf24" opacity={0.85} />
+            <text x={0} y={95} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#9aa6c7">HOME</text>
+          </g>
+          {/* store */}
+          <g transform="translate(470 230)">
+            <rect x={-150} y={-110} width={300} height={170} rx={14} fill="#3a2a4f" />
+            <rect x={-150} y={-110} width={300} height={50} rx={14} fill="#ef4444" />
+            <text x={0} y={-73} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill="white">STORE</text>
+            {[-100, -40, 20, 80].map((x) => <rect key={x} x={x} y={-35} width={40} height={50} rx={4} fill="#fde68a" opacity={0.6} />)}
+            <rect x={-30} y={10} width={60} height={50} rx={4} fill="#1d1430" />
+          </g>
+          {/* you */}
+          <circle cx={yx} cy={yy} r={34 * pulse} fill={C.blue} opacity={0.25} />
+          <circle cx={yx} cy={yy} r={22} fill={C.blue} stroke="white" strokeWidth={6} />
+          <text x={yx} y={yy - 42} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill="white">YOU</text>
+        </svg>
+      </div>
+      {/* comparing sites at home */}
+      {tabs > 0 && (
+        <div style={{ position: "absolute", left: 20, top: 360, display: "flex", gap: 14, transform: `scale(${tabs})`, transformOrigin: "left", opacity: cur.tabs ? 1 : 0 }}>
+          {["Site A · $72.49", "Site B · $74.99", "Site C · $69.99"].map((x, n) => (
+            <Card key={x} style={{ padding: "16px 20px", fontSize: 28, fontWeight: 800, transform: `translateY(${float(t, 0.6, n)}px)` }}>{x}</Card>
+          ))}
+        </div>
+      )}
+      {/* your phone */}
+      {cur.price !== prev.price && t > hit(seg, i) - 0.05 && (
+        <div style={{ position: "absolute", left: 640, top: 60, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${up ? C.red : C.green}88, transparent 70%)`, opacity: Math.max(0, 1 - (t - hit(seg, i)) * 1.6), transform: `scale(${0.6 + (t - hit(seg, i)) * 1.2})` }} />
+      )}
+      <div style={{ position: "absolute", left: 660, top: 0, zoom: 0.86 }}>
+        <Phone tilt={-12} t={t} ph={1}>
+          <div style={{ position: "absolute", inset: 0, padding: "70px 30px 0" }}>
+            <div style={{ fontSize: 24, fontWeight: 800, color: C.dim, letterSpacing: 2 }}>{seg.props.app}</div>
+            <div style={{ height: 210, margin: "22px 0", borderRadius: 28, background: "linear-gradient(160deg,#2b2b36,#1a1a21)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <svg width={120} height={170} viewBox="0 0 60 85"><rect x={14} y={20} width={32} height={62} rx={12} fill="#9ca3af" /><rect x={8} y={2} width={44} height={22} rx={6} fill="#e5e7eb" /><rect x={24} y={40} width={12} height={20} rx={5} fill="#4b5563" /></svg>
+            </div>
+            <div style={{ fontSize: 40, fontWeight: 900 }}>{seg.props.item}</div>
+            <div style={{ fontSize: 86, fontWeight: 900, marginTop: 10, color: up ? C.red : C.green, fontVariantNumeric: "tabular-nums", textShadow: `0 0 40px ${up ? C.red : C.green}55`, transform: `scale(${1 + 0.1 * Math.exp(-(t - hit(seg, i)) * 6) * (t > hit(seg, i) && cur.price !== prev.price ? 1 : 0)})`, transformOrigin: "left" }}>
+              ${price.toFixed(2)}
+            </div>
+            {(pk > 0.5 ? cur : prev).priceLabel && <Pill color={up ? C.red : C.green} style={{ fontSize: 28 }}>{(pk > 0.5 ? cur : prev).priceLabel}</Pill>}
+          </div>
+          {notify > 0 && (
+            <div style={{ position: "absolute", left: 14, right: 14, top: lerp(-200, 60, notify), padding: "20px 22px", borderRadius: 24, background: "rgba(40,40,48,0.96)", border: `2px solid ${C.line}`, fontSize: 28, fontWeight: 800, lineHeight: 1.25, color: C.text }}>
+              <div style={{ fontSize: 22, color: C.dim, marginBottom: 6 }}>SHOP APP · now</div>
+              {seg.stepProps[ni].notify}
+            </div>
+          )}
+        </Phone>
+      </div>
+      {engine >= 0 && t > hit(seg, engine) - 0.2 && (
+        <svg width={1080} height={900} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          {Array.from({ length: 7 }, (_, n) => {
+            const k = (t * 0.9 + n / 7) % 1;
+            return <circle key={n} cx={lerp(850, 760, k)} cy={lerp(600, 690, k)} r={9} fill={C.red} opacity={Math.sin(k * Math.PI)} />;
+          })}
+        </svg>
+      )}
+      {/* the pricing panel */}
+      {engine >= 0 && (
+        <div style={{ position: "absolute", left: 520, top: 660, transform: `scale(${pop(t, hit(seg, engine) - 0.2)})`, transformOrigin: "top left" }}>
+          <Card style={{ width: 540, padding: "22px 26px", border: `3px solid ${C.red}88`, boxShadow: "0 0 60px rgba(239,68,68,0.25)" }}>
+            <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: 3, color: C.red }}>WHAT THE APP KNOWS</div>
+            {chips.map((c, n) => {
+              const k = pop(t, c.at, 0.35);
+              return k > 0 ? (
+                <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12, fontSize: 38, fontWeight: 800, transform: `scale(${k})`, transformOrigin: "left", color: n === chips.length - 1 ? C.text : C.dim }}>
+                  <span>{c.text}</span>
+                  {c.note && <span style={{ fontSize: 24, color: C.yellow }}>{c.note}</span>}
+                </div>
+              ) : null;
+            })}
+          </Card>
+        </div>
+      )}
+      {/* sources */}
+      <div style={{ position: "absolute", left: 60, top: 0, display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+        {pills.slice(-2).map((p) => (
+          <div key={p.text} style={{ transform: `scale(${pop(t, p.at)})`, transformOrigin: "left" }}>
+            <Pill color={C.yellow} style={{ fontSize: 32, background: "#2a2106" }}>{p.text}</Pill>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 30, bottom: 6, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "#5c6380" }}>Illustration</div>
+    </div>
+  );
+};
+
 export const VISUALS: Record<string, React.FC<VisualProps>> = {
+  price_world: PriceWorld,
   phones: Phones,
   data_web: DataWeb,
   term: Term,
