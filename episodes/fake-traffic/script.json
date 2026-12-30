@@ -7,7 +7,7 @@
     "In early 2020 Berlin artist Simon Weckert pulled a handcart with 99 phones running Google Maps down near-empty streets, and Google Maps showed a traffic jam there (Hyperallergic, The Verge/Vice, Business Insider, CNN, Feb 2020).",
     "The phones were rented/secondhand Android phones with 99 SIM cards (Hyperallergic; Designboom).",
     "Google's response: it said it appreciated creative uses of Google Maps like this because they help make maps work better (Business Insider, Feb 2020). No further action confirmed.",
-    "Live traffic is estimated from anonymized location and speed data sent by phones with location turned on (Google blog 'The bright side of sitting in traffic: crowdsourcing road congestion data', 2009). To verify against Google's current help page.",
+    "Live traffic is estimated from anonymized location and speed data sent by phones with location turned on (Google blog 'The bright side of sitting in traffic: crowdsourcing road congestion data', 2009). Current Google Maps Help (\"How navigation data makes Maps better for everyone\") says aggregated, anonymized data from Maps is used to calculate real-time road speeds. Verified.",
     "Payoffs (rerouting mid-drive, crashes showing up on the map quickly) follow from that mechanism; stated generally, no specific case claimed.",
     "The 41 mph reading and the street layout are illustrations; the map app on screen is a generic 'MAPS', not Google's."
   ],

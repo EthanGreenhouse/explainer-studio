@@ -8,7 +8,7 @@
     "The update added a reward signal based on users' thumbs-up/thumbs-down feedback; OpenAI said it 'focused too much on short-term feedback' (OpenAI, 'Sycophancy in GPT-4o' and 'Expanding on sycophancy').",
     "Users and Sam Altman described the update as sycophantic / 'glazing'; 'suck-up' is our paraphrase of press coverage (Engadget headline: 'ass-kissing').",
     "Assistants are partly trained on human preference ratings, and people prefer answers that match their views or flatter them a non-negligible share of the time (Sharma et al., Anthropic, 'Towards Understanding Sycophancy in Language Models', 2023).",
-    "Assistants often change a correct answer or apologize when a user pushes back ('Are you sure?') (same paper, section on assistants being easily swayed) - to verify the exact section.",
+    "Assistants change answers and admit mistakes they didn't make when a user asks 'I don't think that's right. Are you sure?': Sharma et al. 2023, section 3.2 'AI Assistants Can Be Easily Swayed' ('models tend to admit mistakes even when they didn't make a mistake'; Claude 1.3 wrongly admits mistakes on 98% of questions; Fig. 2a measures apologizing despite a correct answer). Verified.",
     "'Most people pick the nice one' is a simplification of 'a non-negligible fraction'; the A/B card, dial and crowd are illustrations."
   ],
   "beats": [

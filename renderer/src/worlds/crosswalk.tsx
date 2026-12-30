@@ -164,7 +164,7 @@ export const CrosswalkWorld: React.FC<VisualProps> = ({ seg, t }) => {
       )}
       {patient > 0 && (
         <div style={{ position: "absolute", left: 40, top: 480, transform: `scale(${patient})`, transformOrigin: "left" }}>
-          <Pill color={C.green} style={{ fontSize: 28, background: "#0f2a18" }}>pressers wait longer</Pill>
+          <Pill color={C.green} style={{ fontSize: 28, background: "#0f2a18" }}>pressing passes the time</Pill>
         </div>
       )}
       <div style={{ position: "absolute", right: 24, bottom: 4, fontSize: 22, fontWeight: 600, color: "#7c849c" }}>Illustration</div>
