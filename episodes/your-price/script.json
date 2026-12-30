@@ -1,0 +1,463 @@
+{
+  "title": "Your phone might be charging you more",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Oct 2026: the FTC ordered nine companies (Lyft, Uber, Target, Walmart, DoorDash, Instacart, Delta, United, JetBlue) to explain whether they use personal data to set prices (Engadget, Fox Business).",
+    "FTC surveillance-pricing study (preliminary findings, Jan 2025): pricing tools offered to retailers can use data such as location, browsing, mouse movements and items left in a cart.",
+    "WSJ, 2012: Staples' website showed different prices by ZIP code; Orbitz showed Mac users pricier hotels first.",
+    "New York's Algorithmic Pricing Disclosure Act requires the notice 'This price was set by an algorithm using your personal data.'",
+    "2026: New Jersey banned personalized algorithmic pricing by grocery stores and grocery delivery apps; Maryland and Connecticut passed grocery or retail bans.",
+    "Some companies deny it: Instacart says it does not and will not; JetBlue says every customer sees the same fares.",
+    "The $412 vs $289 flight is an illustration, not a measured case."
+  ],
+  "beats": [
+    {
+      "text": "You and your friend check the same flight.",
+      "key": "same flight",
+      "visual": {
+        "id": "ph1",
+        "kind": "phones",
+        "app": "FLIGHTS",
+        "item": "Boston → Miami",
+        "sub": "Fri, Jan 16 · 1 adult",
+        "diff": "+$123, same seat",
+        "you": {
+          "label": "You",
+          "price": "$412"
+        },
+        "friend": {
+          "label": "Your friend",
+          "price": "$289"
+        }
+      }
+    },
+    {
+      "text": "Same seat. Same second.",
+      "key": "Same second",
+      "visual": {
+        "id": "ph1",
+        "kind": "phones"
+      },
+      "focus": [
+        280,
+        380,
+        1.3
+      ]
+    },
+    {
+      "text": "Your price is higher.",
+      "key": "higher",
+      "sfx": "punch@higher",
+      "visual": {
+        "id": "ph1",
+        "kind": "phones",
+        "reveal": true
+      },
+      "focus": [
+        540,
+        420,
+        1.0
+      ]
+    },
+    {
+      "text": "Your phone told on you.",
+      "key": "told on you",
+      "sfx": "scratch@told",
+      "visual": {
+        "id": "ph1",
+        "kind": "phones",
+        "leak": true
+      },
+      "focus": [
+        280,
+        330,
+        1.3
+      ]
+    },
+    {
+      "text": "Here are three things it can see,",
+      "key": "three things",
+      "visual": {
+        "id": "three",
+        "kind": "slam",
+        "text": "3 THINGS"
+      }
+    },
+    {
+      "text": "and the last one is the creepiest.",
+      "key": "creepiest",
+      "sfx": "sting@creepiest",
+      "visual": {
+        "id": "tease",
+        "kind": "list",
+        "title": "What your phone gives away",
+        "items": [
+          {
+            "label": "1.",
+            "badge": "???",
+            "color": "#8b8b96"
+          },
+          {
+            "label": "2.",
+            "badge": "???",
+            "color": "#8b8b96"
+          },
+          {
+            "label": "3.",
+            "badge": "the creepiest",
+            "color": "#ef4444",
+            "step": 0
+          }
+        ]
+      },
+      "focus": [
+        540,
+        560,
+        1.15
+      ]
+    },
+    {
+      "text": "It's called surveillance pricing.",
+      "key": "surveillance pricing",
+      "visual": {
+        "id": "term",
+        "kind": "term",
+        "word": "surveillance pricing",
+        "def": "a price set for you, from data about you"
+      }
+    },
+    {
+      "text": "One: where you are.",
+      "key": "where",
+      "sfx": "pop@where",
+      "visual": {
+        "id": "web",
+        "kind": "data_web",
+        "from": 289,
+        "to": 412,
+        "chip": "Your ZIP code"
+      },
+      "focus": [
+        380,
+        300,
+        1.2
+      ]
+    },
+    {
+      "text": "Staples once showed different prices by ZIP code.",
+      "key": "ZIP code",
+      "visual": {
+        "id": "web",
+        "kind": "data_web",
+        "note": "Staples, 2012"
+      },
+      "focus": [
+        380,
+        300,
+        1.2
+      ]
+    },
+    {
+      "text": "Two: what you're using.",
+      "key": "using",
+      "visual": {
+        "id": "web",
+        "kind": "data_web",
+        "chip": "Your device"
+      },
+      "focus": [
+        700,
+        300,
+        1.2
+      ]
+    },
+    {
+      "text": "Orbitz showed Mac users pricier hotels first.",
+      "key": "pricier",
+      "visual": {
+        "id": "mac",
+        "kind": "compare",
+        "left": "$",
+        "right": "$$$",
+        "same": false,
+        "leftLabel": "PC: shown first",
+        "rightLabel": "Mac: shown first"
+      }
+    },
+    {
+      "text": "Three, the creepiest:",
+      "key": "creepiest",
+      "sfx": "sting@creepiest",
+      "visual": {
+        "id": "web2",
+        "kind": "data_web",
+        "from": 289,
+        "to": 412,
+        "pre": [
+          "Your ZIP code",
+          "Your device"
+        ]
+      }
+    },
+    {
+      "text": "how you move your mouse,",
+      "key": "mouse",
+      "visual": {
+        "id": "web2",
+        "kind": "data_web",
+        "chip": "Your mouse moves"
+      },
+      "focus": [
+        380,
+        640,
+        1.2
+      ]
+    },
+    {
+      "text": "and what you leave in your cart.",
+      "key": "cart",
+      "visual": {
+        "id": "web2",
+        "kind": "data_web",
+        "chip": "Your cart"
+      },
+      "focus": [
+        700,
+        640,
+        1.2
+      ]
+    },
+    {
+      "text": "The FTC found pricing tools can use all of it.",
+      "key": "all of it",
+      "sfx": "cash@all",
+      "visual": {
+        "id": "web2",
+        "kind": "data_web"
+      },
+      "focus": [
+        540,
+        455,
+        1.0
+      ]
+    },
+    {
+      "text": "In October, it ordered nine companies to explain themselves.",
+      "key": "nine companies",
+      "sfx": "punch@nine",
+      "visual": {
+        "id": "ftc",
+        "kind": "doc",
+        "header": "FEDERAL TRADE COMMISSION",
+        "title": "Explain how you set prices",
+        "names": [
+          "Uber",
+          "Lyft",
+          "Walmart",
+          "Target",
+          "DoorDash",
+          "Instacart",
+          "Delta",
+          "United",
+          "JetBlue"
+        ]
+      }
+    },
+    {
+      "text": "Some say they don't do it.",
+      "key": "don't",
+      "sfx": "punch@don't",
+      "visual": {
+        "id": "ftc",
+        "kind": "doc",
+        "stamp": "SOME DENY IT"
+      }
+    },
+    {
+      "text": "But some states aren't waiting.",
+      "key": "aren't waiting",
+      "visual": {
+        "id": "states",
+        "kind": "list",
+        "title": "New rules",
+        "items": [
+          {
+            "label": "New York",
+            "badge": "must tell you",
+            "color": "#3b82f6",
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "text": "New York now makes apps tell you:",
+      "key": "New York",
+      "sfx": "ding@york",
+      "visual": {
+        "id": "states",
+        "kind": "list"
+      },
+      "focus": [
+        540,
+        470,
+        1.2
+      ]
+    },
+    {
+      "text": "This price was set by an algorithm using your personal data.",
+      "key": "personal data",
+      "visual": {
+        "id": "ph2",
+        "kind": "phones",
+        "revealed": true,
+        "app": "FLIGHTS",
+        "item": "Boston → Miami",
+        "sub": "Fri, Jan 16 · 1 adult",
+        "you": {
+          "label": "You",
+          "price": "$412"
+        },
+        "friend": {
+          "label": "Your friend",
+          "price": "$289"
+        },
+        "banner": "This price was set by an algorithm using your personal data."
+      },
+      "focus": [
+        280,
+        300,
+        1.35
+      ]
+    },
+    {
+      "text": "New Jersey banned it at the grocery store.",
+      "key": "banned",
+      "sfx": "ding@banned",
+      "visual": {
+        "id": "states2",
+        "kind": "list",
+        "title": "New rules",
+        "items": [
+          {
+            "label": "New York",
+            "badge": "must tell you",
+            "color": "#3b82f6"
+          },
+          {
+            "label": "New Jersey",
+            "badge": "banned at grocery",
+            "color": "#22c55e",
+            "step": 0
+          },
+          {
+            "label": "Maryland",
+            "badge": "banned",
+            "color": "#22c55e",
+            "step": 1
+          },
+          {
+            "label": "Connecticut",
+            "badge": "banned",
+            "color": "#22c55e",
+            "step": 1
+          }
+        ]
+      },
+      "focus": [
+        540,
+        520,
+        1.15
+      ]
+    },
+    {
+      "text": "So did Maryland and Connecticut.",
+      "key": "Maryland",
+      "visual": {
+        "id": "states2",
+        "kind": "list"
+      },
+      "focus": [
+        540,
+        620,
+        1.15
+      ]
+    },
+    {
+      "text": "So before you buy,",
+      "key": "before",
+      "visual": {
+        "id": "tips",
+        "kind": "checklist",
+        "title": "Before you buy",
+        "items": [
+          "Check logged out",
+          "Try another device",
+          "Ask a friend"
+        ]
+      }
+    },
+    {
+      "text": "check logged out,",
+      "key": "logged out",
+      "sfx": "ding@logged",
+      "visual": {
+        "id": "tips",
+        "kind": "checklist"
+      },
+      "focus": [
+        540,
+        400,
+        1.15
+      ]
+    },
+    {
+      "text": "try another device,",
+      "key": "another device",
+      "sfx": "ding@another",
+      "visual": {
+        "id": "tips",
+        "kind": "checklist"
+      },
+      "focus": [
+        540,
+        500,
+        1.15
+      ]
+    },
+    {
+      "text": "and ask a friend to check the same thing.",
+      "key": "friend",
+      "sfx": "ding@friend",
+      "visual": {
+        "id": "tips",
+        "kind": "checklist"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Like this.",
+      "key": "Like",
+      "visual": {
+        "id": "ph3",
+        "kind": "phones",
+        "app": "FLIGHTS",
+        "item": "Boston → Miami",
+        "sub": "Fri, Jan 16 · 1 adult",
+        "you": {
+          "label": "You",
+          "price": "$412"
+        },
+        "friend": {
+          "label": "Your friend",
+          "price": "$289"
+        }
+      }
+    }
+  ]
+}

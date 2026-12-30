@@ -168,7 +168,7 @@ const Slam: React.FC<VisualProps> = ({ seg, t }) => {
       <div
         style={{
           fontFamily: FONT,
-          fontSize: 230,
+          fontSize: Math.min(230, 1500 / Math.max(...String(p.text).split("\n").map((l: string) => l.length))),
           lineHeight: 0.92,
           fontWeight: 900,
           textAlign: "center",
@@ -547,7 +547,210 @@ const Follow: React.FC<VisualProps> = ({ t }) => {
   );
 };
 
+// ---------------------------------------------------------------- phones: you and a friend, same item, different prices
+const Phone: React.FC<{ children: React.ReactNode; tilt: number; t: number; ph: number }> = ({ children, tilt, t, ph }) => (
+  <div style={{ perspective: 1800, transform: `translateY(${float(t, 0.8, ph)}px)` }}>
+    <div style={{ width: 400, height: 790, borderRadius: 66, background: "#08080a", border: "3px solid #3a3a46", padding: 14, boxSizing: "border-box", boxShadow: "0 40px 90px rgba(0,0,0,0.7)", transform: `rotateY(${tilt + Math.sin(t * 0.9 + ph) * 3}deg)` }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 52, overflow: "hidden", background: "linear-gradient(180deg,#17171d,#0f0f13)", fontFamily: FONT, color: C.text }}>
+        <div style={{ position: "absolute", left: "50%", top: 14, width: 110, height: 30, marginLeft: -55, borderRadius: 15, background: "#000" }} />
+        <div style={{ position: "absolute", left: 30, top: 16, fontSize: 22, fontWeight: 700 }}>9:41</div>
+        {children}
+      </div>
+    </div>
+  </div>
+);
+
+const Skeleton: React.FC<{ w: number; t: number }> = ({ w, t }) => (
+  <div style={{ width: w, height: 70, borderRadius: 14, background: `linear-gradient(90deg,#24242c ${((t * 80) % 200) - 60}%,#33333d ${((t * 80) % 200) - 30}%,#24242c ${(t * 80) % 200}%)` }} />
+);
+
+const Phones: React.FC<VisualProps> = ({ seg, t }) => {
+  const p = seg.props;
+  const ri = seg.stepProps.findIndex((s) => s.reveal);
+  const reveal = p.revealed ? 1 : ri >= 0 ? pop(t, hit(seg, ri) - 0.05, 0.35) : 0;
+  const bi = seg.stepProps.findIndex((s) => s.banner);
+  const li = seg.stepProps.findIndex((s) => s.leak);
+  const leakAt = li >= 0 ? hit(seg, li) - 0.2 : 99;
+  const LEAK = ["ZIP code", "iPhone", "2 items in cart", "searched 3x", "location", "battery 12%"];
+  const banner = bi >= 0 ? ease(t, hit(seg, bi) - 0.1, 0.4) : 0;
+  const screen = (who: { label: string; price: string }, mine: boolean) => (
+    <div style={{ position: "absolute", inset: 0, padding: "70px 30px 0" }}>
+      <div style={{ fontSize: 24, fontWeight: 800, color: C.dim, letterSpacing: 2 }}>{p.app}</div>
+      <div style={{ fontSize: 56, fontWeight: 900, marginTop: 18, lineHeight: 1.05 }}>{p.item}</div>
+      <div style={{ fontSize: 26, fontWeight: 600, color: C.dim, marginTop: 10 }}>{p.sub}</div>
+      <div style={{ height: 2, background: C.line, margin: "34px 0" }} />
+      <div style={{ fontSize: 26, fontWeight: 700, color: C.dim }}>Total</div>
+      <div style={{ height: 120, display: "flex", alignItems: "center" }}>
+        {reveal > 0 ? (
+          <div style={{ fontSize: 104, fontWeight: 900, color: mine ? C.red : C.green, transform: `scale(${reveal})`, transformOrigin: "left", textShadow: `0 0 40px ${mine ? C.red : C.green}66` }}>{who.price}</div>
+        ) : (
+          <Skeleton w={260} t={t} />
+        )}
+      </div>
+      {mine && reveal > 0 && p.diff && (
+        <div style={{ transform: `scale(${pop(t, hit(seg, ri) + 0.25)})`, transformOrigin: "left" }}>
+          <Pill color={C.red} style={{ fontSize: 30, background: "#2a0e0e" }}>{p.diff}</Pill>
+        </div>
+      )}
+      <div style={{ position: "absolute", left: 30, right: 30, bottom: 40, height: 84, borderRadius: 42, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34, fontWeight: 800 }}>Book</div>
+      {mine && banner > 0 && (
+        <div style={{ position: "absolute", left: 14, right: 14, top: lerp(-260, 56, banner), padding: "20px 22px", borderRadius: 24, background: "#fef3c7", color: "#1c1406", fontSize: 27, fontWeight: 800, lineHeight: 1.25, boxShadow: "0 20px 40px rgba(0,0,0,0.6)" }}>
+          {seg.stepProps[bi].banner}
+        </div>
+      )}
+    </div>
+  );
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      {[p.you, p.friend].map((who: { label: string; price: string }, i: number) => (
+        <div key={i} style={{ position: "absolute", left: i ? 600 : 80, top: 0, transform: `scale(${pop(t, 0.02 + i * 0.12)})` }}>
+          <Phone tilt={i ? -10 : 10} t={t} ph={i * 2}>{screen(who, i === 0)}</Phone>
+          {i === 0 &&
+            LEAK.map((d, n) => {
+              const age = t - leakAt - n * 0.18;
+              if (age < 0) return null;
+              const k = (age % 1.6) / 1.6;
+              return (
+                <div key={d} style={{ position: "absolute", left: 200 + Math.sin(n * 2.3) * 170 - 110, top: 300 - k * 420, width: 220, textAlign: "center", opacity: Math.min(1, k * 6) * (1 - k), transform: `scale(${0.8 + k * 0.4})` }}>
+                  <Pill color={C.red} style={{ fontSize: 30, background: "#2a0e0e" }}>{d}</Pill>
+                </div>
+              );
+            })}
+          <div style={{ textAlign: "center", marginTop: 20, fontFamily: FONT, fontSize: 40, fontWeight: 800, color: i ? C.dim : C.text }}>{who.label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- data web: pieces of your data flow into your price
+const SLOTS: [number, number][] = [[250, 170], [830, 170], [250, 740], [830, 740], [170, 455], [910, 455]];
+const DataWeb: React.FC<VisualProps> = ({ seg, t }) => {
+  const p = seg.props;
+  const chips: { text: string; at: number; note?: string; noteAt?: number }[] = (p.pre ?? []).map((text: string) => ({ text, at: 0.05 }));
+  seg.stepProps.forEach((s, i) => {
+    if (s.chip) chips.push({ text: s.chip, at: hit(seg, i) - 0.1 });
+    if (s.note && chips.length) Object.assign(chips[chips.length - 1], { note: s.note, noteAt: hit(seg, i) - 0.1 });
+  });
+  const shown = chips.reduce((n, c) => n + ease(t, c.at + 0.2, 0.5), 0);
+  const price = Math.round(lerp(p.from, p.to, chips.length ? shown / chips.length : 0));
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <svg width={1080} height={900} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        {chips.map((c, i) => {
+          const k = ease(t, c.at + 0.05, 0.35);
+          const [x, y] = SLOTS[i % SLOTS.length];
+          return k > 0 ? <line key={i} x1={x} y1={y} x2={lerp(x, 540, k)} y2={lerp(y, 455, k)} stroke={C.blue} strokeWidth={6} strokeDasharray="14 12" strokeDashoffset={t * 60} opacity={0.7} /> : null;
+        })}
+      </svg>
+      <div style={{ position: "absolute", left: 540 - 250, top: 455 - 150, transform: `scale(${pop(t, 0.02) * (1 + 0.03 * Math.sin(t * 5))})` }}>
+        <Card style={{ width: 500, height: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${C.red}88`, boxShadow: "0 0 80px rgba(239,68,68,0.3)" }}>
+          <div style={{ fontSize: 30, fontWeight: 800, color: C.dim, letterSpacing: 3 }}>YOUR PRICE</div>
+          <div style={{ fontSize: 150, fontWeight: 900, color: C.red, fontVariantNumeric: "tabular-nums" }}>${price}</div>
+        </Card>
+      </div>
+      {chips.map((c, i) => {
+        const k = pop(t, c.at, 0.4);
+        const [x, y] = SLOTS[i % SLOTS.length];
+        return (
+          <div key={i} style={{ position: "absolute", left: x - 210, top: y - 60, width: 420, textAlign: "center", transform: `translateY(${float(t, 0.6, i)}px) scale(${k})`, opacity: Math.min(1, k * 2) }}>
+            <Card style={{ padding: "24px 24px", fontSize: 46, fontWeight: 900, border: `3px solid ${C.blue}aa` }}>{c.text}</Card>
+            {c.note && (
+              <div style={{ marginTop: 12, transform: `scale(${pop(t, c.noteAt ?? 99)})` }}>
+                <Pill color={C.yellow} style={{ fontSize: 34, background: "#2a2106" }}>{c.note}</Pill>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- term: a dictionary card for a new word
+const Term: React.FC<VisualProps> = ({ seg, t }) => {
+  const p = seg.props;
+  const word: string = p.word;
+  const def = ease(t, hit(seg, 0) + 0.1, 0.4);
+  return (
+    <Center>
+      <Card style={{ width: 900, padding: "60px 60px", transform: `translateY(${float(t, 0.5)}px) rotate(${-1.5 + Math.sin(t) * 0.8}deg) scale(${pop(t, 0.02)})` }}>
+        <div style={{ fontSize: 30, fontWeight: 700, color: C.dim, fontStyle: "italic" }}>{p.kind ?? "noun"}</div>
+        <div style={{ fontSize: 92, fontWeight: 900, lineHeight: 1.05, marginTop: 10 }}>
+          {word.split("").map((ch, i) => (
+            <span key={i} style={{ opacity: ease(t, 0.1 + i * 0.03, 0.15) }}>{ch}</span>
+          ))}
+        </div>
+        <div style={{ height: 4, width: `${def * 100}%`, background: C.blue, margin: "30px 0", borderRadius: 2 }} />
+        <div style={{ fontSize: 46, fontWeight: 700, color: "#d4d4dc", opacity: def, lineHeight: 1.25 }}>{p.def}</div>
+      </Card>
+    </Center>
+  );
+};
+
+// ---------------------------------------------------------------- doc: an official notice with names popping in and a stamp
+const Doc: React.FC<VisualProps> = ({ seg, t }) => {
+  const p = seg.props;
+  const names: string[] = p.names ?? [];
+  const si = seg.stepProps.findIndex((s) => s.stamp);
+  const stamp = si >= 0 ? pop(t, hit(seg, si) - 0.05, 0.3) : 0;
+  const start = hit(seg, 0) - 0.15;
+  return (
+    <Center>
+      <div style={{ position: "relative", transform: `translate(${shake(t, si >= 0 ? hit(seg, si) : 99, 10)}px, ${float(t, 0.5)}px) perspective(1800px) rotateX(${6 + Math.sin(t * 0.7) * 3}deg) scale(${pop(t, 0.02)})` }}>
+        <Card style={{ width: 900, overflow: "hidden" }}>
+          <div style={{ background: "#13306b", padding: "26px 44px", fontSize: 30, fontWeight: 900, letterSpacing: 4, color: "#bfdbfe" }}>{p.header}</div>
+          <div style={{ padding: "36px 44px 44px" }}>
+            <div style={{ fontSize: 54, fontWeight: 900, lineHeight: 1.1 }}>{p.title}</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginTop: 34 }}>
+              {names.map((n, i) => {
+                const k = pop(t, start + i * 0.07, 0.3);
+                return (
+                  <div key={n} style={{ transform: `scale(${k})`, opacity: Math.min(1, k * 2), padding: "18px 0", borderRadius: 16, background: "#1f1f27", border: `2px solid ${C.line}`, textAlign: "center", fontSize: 34, fontWeight: 800 }}>
+                    {n}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Card>
+        {si >= 0 && <Stamp text={seg.stepProps[si].stamp} k={stamp} color={C.yellow} style={{ right: -30, bottom: 60 }} />}
+      </div>
+    </Center>
+  );
+};
+
+// ---------------------------------------------------------------- list: rows that land one per beat (badge on the right)
+const ListV: React.FC<VisualProps> = ({ seg, t }) => {
+  const p = seg.props;
+  const items: { label: string; badge: string; color: string; step?: number }[] = p.items ?? [];
+  return (
+    <Center>
+      <Card style={{ width: 790, padding: "40px 46px", transform: `translateY(${float(t, 0.5)}px) rotate(${Math.sin(t * 0.6) * 1}deg)` }}>
+        <div style={{ fontSize: 50, fontWeight: 900, marginBottom: 20, opacity: pop(t, 0.02) }}>{p.title}</div>
+        {items.map((it, i) => {
+          const at0 = it.step === undefined ? 0.1 + i * 0.08 : hit(seg, it.step) - 0.1;
+          const k = pop(t, at0, 0.4);
+          return (
+            <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "26px 0", borderTop: `2px solid ${C.line}`, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - Math.min(1, k)) * 60}px)` }}>
+              <span style={{ fontSize: 48, fontWeight: 900 }}>{it.label}</span>
+              <span style={{ transform: `scale(${pop(t, at0 + 0.15, 0.35)})` }}>
+                <Pill color={it.color} style={{ fontSize: 32 }}>{it.badge}</Pill>
+              </span>
+            </div>
+          );
+        })}
+      </Card>
+    </Center>
+  );
+};
+
 export const VISUALS: Record<string, React.FC<VisualProps>> = {
+  phones: Phones,
+  data_web: DataWeb,
+  term: Term,
+  doc: Doc,
+  list: ListV,
   book: BookV,
   counter: Counter,
   number: NumberV,
