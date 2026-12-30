@@ -1,4 +1,4 @@
-"""Make an episode: ``python -m explainer episodes/<slug>`` -> ``episodes/<slug>/video.mp4``.
+"""Make an episode: ``python -m explainer finished/<slug>`` -> ``finished/<slug>/video.mp4``.
 
 Voices ``script.json`` with Kokoro, stages the files where Remotion serves them (``renderer/public/episodes/<slug>/``),
 renders ``ExplainerShort`` and normalises loudness to -14 LUFS.
