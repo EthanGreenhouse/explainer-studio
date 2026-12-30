@@ -1,0 +1,219 @@
+{
+  "title": "Why your textbook costs $300",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "College textbook prices rose about 1,041% from 1977 to 2015 (BLS CPI, reported by NBC News, 2015); overall prices rose about 290% in the same years.",
+    "Three publishers (Pearson, McGraw Hill, Cengage) have about 80% of the US new-textbook market (US PIRG).",
+    "Inclusive access charges course materials on the tuition bill by default; federal rules (34 CFR 668.164) require that students can opt out."
+  ],
+  "beats": [
+    {
+      "text": "Your textbook costs three hundred dollars, and that's not an accident.",
+      "key": "accident",
+      "visual": {
+        "id": "price",
+        "kind": "price_tag"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "Since 1977, textbook prices went up over one thousand percent.",
+      "key": "thousand",
+      "visual": {
+        "id": "bars",
+        "kind": "compare_bars"
+      },
+      "pose": "hands_head"
+    },
+    {
+      "text": "Prices overall? About three hundred.",
+      "key": "three hundred",
+      "visual": {
+        "id": "bars",
+        "kind": "compare_bars"
+      },
+      "pose": "shrug"
+    },
+    {
+      "text": "So why? Start with who picks the book.",
+      "key": "picks",
+      "visual": {
+        "id": "flow",
+        "kind": "who_pays"
+      },
+      "pose": "think"
+    },
+    {
+      "text": "Your professor chooses it.",
+      "key": "professor",
+      "visual": {
+        "id": "flow",
+        "kind": "who_pays"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "But you pay for it.",
+      "key": "you",
+      "visual": {
+        "id": "flow",
+        "kind": "who_pays"
+      },
+      "pose": "point_viewer"
+    },
+    {
+      "text": "The person picking never sees the price, and you can't shop around.",
+      "key": "never",
+      "visual": {
+        "id": "flow",
+        "kind": "who_pays"
+      },
+      "pose": "shrug"
+    },
+    {
+      "text": "Second, almost the whole market is three companies.",
+      "key": "three",
+      "visual": {
+        "id": "grid",
+        "kind": "share_grid"
+      },
+      "pose": "three"
+    },
+    {
+      "text": "About eighty percent of every new book sold.",
+      "key": "eighty percent",
+      "visual": {
+        "id": "grid",
+        "kind": "share_grid"
+      },
+      "pose": "hands_head"
+    },
+    {
+      "text": "Now, the old way to save: used books.",
+      "key": "used",
+      "visual": {
+        "id": "books",
+        "kind": "editions"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "Buy one used, and the publisher makes nothing.",
+      "key": "nothing",
+      "visual": {
+        "id": "books",
+        "kind": "editions"
+      },
+      "pose": "shrug"
+    },
+    {
+      "text": "So every few years, there's a new edition.",
+      "key": "new edition",
+      "visual": {
+        "id": "books",
+        "kind": "editions"
+      },
+      "pose": "think"
+    },
+    {
+      "text": "Same chapters, new page numbers, and your used copy is useless.",
+      "key": "useless",
+      "visual": {
+        "id": "books",
+        "kind": "editions"
+      },
+      "pose": "facepalm"
+    },
+    {
+      "text": "Then came the new trick: access codes.",
+      "key": "access codes",
+      "visual": {
+        "id": "code",
+        "kind": "access_code"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "Your homework lives online, behind a code that works once.",
+      "key": "once",
+      "visual": {
+        "id": "code",
+        "kind": "access_code"
+      },
+      "pose": "one"
+    },
+    {
+      "text": "Try to sell it after the semester, and it's already used.",
+      "key": "already used",
+      "visual": {
+        "id": "code",
+        "kind": "access_code"
+      },
+      "pose": "facepalm"
+    },
+    {
+      "text": "And now lots of schools just put it on your tuition bill.",
+      "key": "tuition bill",
+      "visual": {
+        "id": "bill",
+        "kind": "tuition_bill"
+      },
+      "pose": "hands_head"
+    },
+    {
+      "text": "It's called inclusive access, and you're signed up by default.",
+      "key": "by default",
+      "visual": {
+        "id": "bill",
+        "kind": "tuition_bill"
+      },
+      "pose": "shrug"
+    },
+    {
+      "text": "But the rules say you have to be allowed to opt out.",
+      "key": "opt out",
+      "visual": {
+        "id": "bill",
+        "kind": "tuition_bill"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "So before you pay three hundred dollars,",
+      "key": "before",
+      "visual": {
+        "id": "list",
+        "kind": "checklist"
+      },
+      "pose": "point_viewer"
+    },
+    {
+      "text": "check the library, ask if the old edition works,",
+      "key": "library",
+      "visual": {
+        "id": "list",
+        "kind": "checklist"
+      },
+      "pose": "point_up"
+    },
+    {
+      "text": "and ask if you really need the code. If not, opt out.",
+      "key": "opt out",
+      "visual": {
+        "id": "list",
+        "kind": "checklist"
+      },
+      "pose": "thumbs_up"
+    },
+    {
+      "text": "Follow for more.",
+      "key": "Follow",
+      "visual": {
+        "id": "follow",
+        "kind": "follow"
+      },
+      "pose": "wave"
+    }
+  ]
+}

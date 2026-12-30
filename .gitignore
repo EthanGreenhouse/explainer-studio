@@ -1,0 +1,14 @@
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+# node
+renderer/node_modules/
+.remotion/
+# generated per episode (voice, timing, staged script, renders)
+renderer/public/episodes/
+episodes/*/*.mp4
+# reference videos
+Examples/
+# local Claude Code settings
+.claude/settings.local.json

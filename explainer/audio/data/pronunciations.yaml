@@ -1,0 +1,4 @@
+# Spoken-form overrides for TTS. Keys are lowercase single tokens (punctuation stripped).
+# Only changes what is spoken; captions keep the script's words.
+ai: "A I"
+gpa: "G P A"
