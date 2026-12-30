@@ -6,6 +6,9 @@ import { beatState, float, hit, shake, type VisualProps } from "../visuals";
 // card bank pays the airline, and (later) bars comparing the miles program with the whole airline's stock value.
 // Beat state (carried forward): miles, flow, bank, bankLabel, costs, printing, compare, appraisal, market, pill, pitch.
 
+// side-view body: flat top, rounded nose (right), tail cone sweeping up to the fin (left)
+const FUSE = "M 40 148 L 120 140 L 660 140 C 748 140 806 168 832 196 C 806 224 748 242 660 242 L 212 242 C 146 242 92 204 40 148 Z";
+
 const fmtB = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.round(v / 1e6)}M`);
 
 export const AirlineWorld: React.FC<VisualProps> = ({ seg, t }) => {
@@ -43,23 +46,44 @@ export const AirlineWorld: React.FC<VisualProps> = ({ seg, t }) => {
       {/* the plane */}
       <div style={{ position: "absolute", left: 110, top: 110, transform: `translateY(${bob}px) rotate(${Math.sin(t * 0.9) * 1.2}deg)` }}>
         <svg width={860} height={320} viewBox="0 0 860 320" style={{ overflow: "visible" }}>
-          {/* tail */}
-          <path d="M 70 160 L 20 40 L 95 40 L 170 140 Z" fill="#2563eb" />
-          {/* far wing */}
-          <path d="M 420 150 L 520 60 L 575 60 L 520 150 Z" fill="#94a3b8" />
-          {/* fuselage */}
-          <rect x={50} y={130} width={720} height={110} rx={55} fill="#e5e7eb" />
-          <ellipse cx={765} cy={185} rx={70} ry={55} fill="#e5e7eb" />
-          <path d="M 760 150 Q 805 160 815 185 L 760 185 Z" fill="#1e293b" />
-          <rect x={50} y={205} width={760} height={12} fill="#2563eb" />
-          {Array.from({ length: 13 }, (_, n) => (
-            <rect key={n} x={150 + n * 44} y={158} width={22} height={26} rx={9} fill="#334155" />
+          <defs>
+            <clipPath id="fuse">
+              <path d={FUSE} />
+            </clipPath>
+            <linearGradient id="fuseShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#f8fafc" />
+              <stop offset="0.6" stopColor="#e2e8f0" />
+              <stop offset="1" stopColor="#cbd5e1" />
+            </linearGradient>
+          </defs>
+          {/* far wing and far tailplane, behind the body */}
+          <path d="M 470 150 L 585 62 L 625 62 L 560 150 Z" fill="#8391a7" />
+          <path d="M 110 150 L 70 112 L 98 112 L 160 148 Z" fill="#8391a7" />
+          {/* tail fin, rooted on the tail cone */}
+          <path d="M 64 148 L 22 26 L 86 26 L 196 142 Z" fill="#2563eb" />
+          <path d="M 40 70 L 30 40 L 74 40 L 100 70 Z" fill="#3b82f6" />
+          {/* body */}
+          <path d={FUSE} fill="url(#fuseShade)" />
+          <g clipPath="url(#fuse)">
+            <rect x={0} y={204} width={860} height={13} fill="#2563eb" />
+            <rect x={0} y={222} width={860} height={30} fill="#94a3b8" opacity={0.35} />
+          </g>
+          {Array.from({ length: 15 }, (_, n) => (
+            <circle key={n} cx={214 + n * 32} cy={176} r={8.5} fill="#334155" />
           ))}
-          <text x={300} y={233} fontFamily="Inter" fontWeight={900} fontSize={22} fill="white" letterSpacing={6}>AIRLINE</text>
-          {/* near wing and engine */}
-          <path d="M 380 215 L 560 310 L 630 310 L 520 215 Z" fill="#cbd5e1" />
-          <rect x={470} y={250} width={110} height={46} rx={23} fill="#64748b" />
-          <ellipse cx={470} cy={273} rx={10} ry={20} fill={`rgba(251,146,60,${0.4 + 0.3 * Math.abs(Math.sin(t * 9))})`} />
+          <rect x={180} y={160} width={20} height={36} rx={5} fill="none" stroke="#94a3b8" strokeWidth={3} />
+          <rect x={700} y={160} width={20} height={36} rx={5} fill="none" stroke="#94a3b8" strokeWidth={3} />
+          {/* cockpit windows */}
+          <path d="M 752 166 L 792 172 L 806 186 L 756 184 Z" fill="#1e293b" />
+          {/* near tailplane */}
+          <path d="M 96 178 L 24 212 L 58 216 L 178 184 Z" fill="#cbd5e1" />
+          {/* near wing, swept back, with the engine hung under it */}
+          <path d="M 540 212 L 400 220 L 282 300 L 334 302 Z" fill="#cbd5e1" />
+          <path d="M 540 212 L 400 220 L 392 228 L 528 222 Z" fill="#94a3b8" />
+          <path d="M 470 222 L 450 246 L 482 246 L 500 222 Z" fill="#94a3b8" />
+          <rect x={402} y={240} width={120} height={46} rx={23} fill="#64748b" />
+          <ellipse cx={520} cy={263} rx={9} ry={21} fill="#334155" />
+          <ellipse cx={402} cy={263} rx={9} ry={17} fill={`rgba(251,146,60,${0.4 + 0.3 * Math.abs(Math.sin(t * 9))})`} />
         </svg>
       </div>
 
