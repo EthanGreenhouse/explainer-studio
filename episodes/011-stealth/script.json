@@ -1,0 +1,323 @@
+{
+  "title": "How a stealth jet hides from radar",
+  "question": "How can radar miss a 20-meter jet?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "F-117 Nighthawk: about 20 m (66 ft) long; first flight June 1981; revealed publicly in 1988 (USAF fact sheet; Lockheed Martin history).",
+    "Its radar cross-section is widely reported as roughly 0.001-0.003 square meters, often described as about the size of a marble or ball bearing (exact figures are classified; FAS, press reports). The script says 'about as big as a marble'.",
+    "The faceted shape: Lockheed's Echo 1 software (based on Pyotr Ufimtsev's equations) could only calculate radar reflections from flat panels, so Have Blue and the F-117 were built from flat facets; later computers allowed the curved B-2 (Lockheed Martin 'Skunk Works' history; Ben Rich, 'Skunk Works'). The script says 1970s computers could only calculate flat ones.",
+    "Stealth also uses radar-absorbent coatings; the script says 'almost nothing comes back' and credits shape, the main factor for the F-117.",
+    "Corner reflectors: two or three surfaces at right angles send waves back toward the source; bike reflectors use corner cubes for light, and small boats hoist radar reflectors to show up on ship radar (US Coast Guard / RYA guidance).",
+    "Stealth designs avoid right angles between surfaces (canted vertical tails on the F-117, F-22 and F-35) to avoid corner reflections.",
+    "The ordinary jet, rays, echo bar and mirror are a simplified 2D illustration, labeled as such; no real radar values are shown."
+  ],
+  "beats": [
+    {
+      "text": "How can radar miss a jet that's twenty meters long?",
+      "key": "twenty meters",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "intro"
+      },
+      "focus": [
+        560,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "On a radar screen, it shrinks to this.",
+      "key": "radar screen",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "shrink": true
+      },
+      "focus": [
+        640,
+        470,
+        1.15
+      ],
+      "sfx": "sting@radar"
+    },
+    {
+      "text": "About as big as a marble.",
+      "key": "marble",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        640,
+        520,
+        1.35
+      ]
+    },
+    {
+      "text": "Radar works like shouting in a canyon.",
+      "key": "shouting",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "round"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "It fires a pulse, and listens for the echo bouncing back.",
+      "key": "echo",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        500,
+        520,
+        1.05
+      ]
+    },
+    {
+      "text": "An ordinary jet is full of curves and corners, and some of them always face the dish.",
+      "key": "face the dish",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        640,
+        440,
+        1.45
+      ]
+    },
+    {
+      "text": "So the echo comes back loud.",
+      "key": "loud",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        420,
+        640,
+        1.2
+      ],
+      "sfx": "punch@loud"
+    },
+    {
+      "text": "A stealth jet is built from flat, tilted panels instead.",
+      "key": "flat, tilted panels",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "facet"
+      },
+      "focus": [
+        640,
+        440,
+        1.5
+      ],
+      "sfx": "sting@flat"
+    },
+    {
+      "text": "Imagine shining a flashlight at a mirror in a dark room.",
+      "key": "mirror",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "mirror",
+        "tilt": 0
+      },
+      "focus": [
+        500,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "Face it straight on, and the light hits you right in the eyes.",
+      "key": "in the eyes",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        400,
+        700,
+        1.15
+      ]
+    },
+    {
+      "text": "Tilt it, and the beam lands on the wall instead.",
+      "key": "on the wall",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "tilt": 25
+      },
+      "focus": [
+        420,
+        560,
+        1.05
+      ],
+      "sfx": "punch@Tilt"
+    },
+    {
+      "text": "Every panel on a stealth jet is a tilted mirror.",
+      "key": "tilted mirror",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "facet"
+      },
+      "focus": [
+        640,
+        440,
+        1.5
+      ]
+    },
+    {
+      "text": "The pulse hits, and glances off into empty sky.",
+      "key": "empty sky",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        640,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "Almost nothing comes back to the dish.",
+      "key": "nothing",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        420,
+        660,
+        1.2
+      ],
+      "sfx": "punch@nothing"
+    },
+    {
+      "text": "Lockheed built it from flat panels because nineteen-seventies computers could only calculate flat ones.",
+      "key": "flat ones",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "source": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "That's also why a bike reflector glows in your headlights.",
+      "key": "bike reflector",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "corner",
+        "source": false
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ],
+      "sfx": "sting@bike"
+    },
+    {
+      "text": "Two faces at a right angle throw everything straight back where it came from.",
+      "key": "straight back",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        600,
+        470,
+        1.3
+      ]
+    },
+    {
+      "text": "Small boats hang them on their masts so ships' radar can't miss them.",
+      "key": "can't miss them",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world"
+      },
+      "focus": [
+        560,
+        560,
+        1.0
+      ]
+    },
+    {
+      "text": "And it's why a stealth jet has no right angles. Even its tails lean outward.",
+      "key": "no right angles",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "mode": "facet",
+        "tails": true
+      },
+      "focus": [
+        640,
+        400,
+        1.5
+      ]
+    },
+    {
+      "text": "So how can radar miss a twenty meter jet?",
+      "key": "miss",
+      "visual": {
+        "id": "s",
+        "kind": "stealth_world",
+        "tails": false
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "It doesn't hide from the pulse. It just never sends one back.",
+      "key": "never sends one back",
+      "visual": {
+        "id": "ans",
+        "kind": "slam",
+        "text": "NEVER\nSEND IT\nBACK",
+        "color": "#fbbf24"
+      },
+      "sfx": "ding@never",
+      "answer": true
+    },
+    {
+      "text": "Send this to the friend who thinks stealth means invisible.",
+      "key": "Send",
+      "visual": {
+        "id": "s2",
+        "kind": "stealth_world",
+        "mode": "facet"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    }
+  ]
+}

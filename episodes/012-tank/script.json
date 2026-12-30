@@ -1,0 +1,276 @@
+{
+  "title": "How a tank hits a target while bouncing over rough ground",
+  "question": "How does a bouncing tank hit a target a mile away?",
+  "voice": "am_michael",
+  "speed": 1.25,
+  "facts_to_check": [
+    "Modern main battle tanks (e.g. M1 Abrams, Leopard 2) have fully stabilized guns and sights so they can fire accurately while moving over rough ground (US Army fact files; General Dynamics Land Systems).",
+    "Engagement ranges of a mile (1.6 km) and beyond are routine for tank guns; the Abrams' 120 mm gun is effective to roughly 2,500-4,000 m (US Army). The script says 'a mile away'.",
+    "How it works: gyroscopes (today often rate sensors) measure the gun's motion in space, and the control system drives elevation and traverse motors to cancel it, holding the gun's angle in the world rather than relative to the hull (Ogorkiewicz, 'Tanks: 100 Years of Evolution'; Wikipedia 'Gun stabilizer').",
+    "M4 Sherman: from 1942 it carried a Westinghouse gyrostabilizer that held the gun steady in elevation (vertical plane only) (Hunnicutt, 'Sherman'; Wikipedia 'M4 Sherman'). The pill says 'gun stabilizer, 1942'.",
+    "Chickens and many birds hold their head still in space while the body moves, using vestibular and visual reflexes (head stabilization; widely documented, e.g. Pratt 1982, J. Exp. Biol.).",
+    "Handheld phone gimbals use motion sensors and small brushless motors on each axis to cancel hand movement (DJI Osmo documentation).",
+    "The tank, terrain, sight, chicken and gimbal are illustrations, not to scale; the hull and motor degrees are illustrative."
+  ],
+  "beats": [
+    {
+      "text": "How does a tank hit a target a mile away while it's bouncing over rough ground?",
+      "key": "bouncing",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "on"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "Every bump tips the whole tank.",
+      "key": "tips",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "scope": false
+      },
+      "focus": [
+        400,
+        720,
+        1.4
+      ]
+    },
+    {
+      "text": "If the gun just rode along, one rock would send the shot sailing over the target.",
+      "key": "sailing over",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "off",
+        "scope": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ],
+      "sfx": "punch@rock"
+    },
+    {
+      "text": "So the gun doesn't ride along. It fights back.",
+      "key": "fights back",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "on"
+      },
+      "focus": [
+        600,
+        470,
+        1.05
+      ],
+      "sfx": "sting@fights"
+    },
+    {
+      "text": "A gyroscope in the turret feels the barrel start to tip.",
+      "key": "gyroscope",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "gyro": true,
+        "scope": false
+      },
+      "focus": [
+        400,
+        700,
+        1.5
+      ]
+    },
+    {
+      "text": "Nose tips up, and a motor drives it back down by exactly that much.",
+      "key": "exactly that much",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world"
+      },
+      "focus": [
+        420,
+        700,
+        1.4
+      ]
+    },
+    {
+      "text": "It corrects before the tilt can grow, over and over, every second.",
+      "key": "before",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "scope": true
+      },
+      "focus": [
+        520,
+        520,
+        1.1
+      ]
+    },
+    {
+      "text": "Imagine you're the gunner, and the ground suddenly drops away.",
+      "key": "drops away",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "gyro": false,
+        "drop": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "The hull lurches forward. Your sight doesn't move.",
+      "key": "doesn't move",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world"
+      },
+      "focus": [
+        640,
+        440,
+        1.15
+      ],
+      "sfx": "punch@lurches"
+    },
+    {
+      "text": "The tank rocks underneath a gun that's standing still.",
+      "key": "standing still",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "ghost": true,
+        "scope": false
+      },
+      "focus": [
+        420,
+        720,
+        1.35
+      ]
+    },
+    {
+      "text": "American Sherman tanks carried an early version of this in World War Two.",
+      "key": "World War Two",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "ghost": false,
+        "source": true,
+        "scope": true
+      },
+      "focus": [
+        540,
+        470,
+        1.0
+      ]
+    },
+    {
+      "text": "That's also how a chicken holds its head perfectly still.",
+      "key": "chicken",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "chicken",
+        "source": false
+      },
+      "focus": [
+        560,
+        520,
+        1.0
+      ],
+      "sfx": "sting@chicken"
+    },
+    {
+      "text": "Move its body around, and its neck cancels every move.",
+      "key": "cancels",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world"
+      },
+      "focus": [
+        600,
+        600,
+        1.2
+      ]
+    },
+    {
+      "text": "And it's what a phone gimbal does with tiny motors.",
+      "key": "gimbal",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "phone"
+      },
+      "focus": [
+        540,
+        640,
+        1.15
+      ]
+    },
+    {
+      "text": "Your hand shakes. The picture doesn't.",
+      "key": "doesn't",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world"
+      },
+      "focus": [
+        540,
+        600,
+        1.3
+      ],
+      "sfx": "punch@doesn't"
+    },
+    {
+      "text": "So how does a bouncing tank hit a target a mile away?",
+      "key": "a mile away",
+      "visual": {
+        "id": "k",
+        "kind": "tank_world",
+        "mode": "on"
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    },
+    {
+      "text": "It never lets the gun bounce. It cancels every bump the instant it happens.",
+      "key": "cancels every bump",
+      "visual": {
+        "id": "ans",
+        "kind": "slam",
+        "text": "CANCEL\nEVERY\nBUMP",
+        "color": "#fbbf24"
+      },
+      "sfx": "ding@cancels",
+      "answer": true
+    },
+    {
+      "text": "Send this to the friend who spills their coffee on every speed bump.",
+      "key": "Send",
+      "visual": {
+        "id": "k2",
+        "kind": "tank_world",
+        "mode": "on",
+        "ghost": true
+      },
+      "focus": [
+        540,
+        450,
+        1.0
+      ]
+    }
+  ]
+}
