@@ -6,7 +6,7 @@ import { at, beatState, float, hit, type VisualProps } from "../visuals";
 // route through the hub), `clock` (minutes after 10 p.m.), `count` (packages), `track` (tracking card), `pill`.
 type P = [number, number];
 const MX = 40;
-const MY = 150;
+const MY = 60;
 const proj = (lon: number, lat: number): P => [MX + ((lon + 125) / 58) * 1000, MY + ((49 - lat) / 24) * 600];
 const HUB = proj(-90.05, 35.15);
 const BOS = proj(-71.06, 42.36);
@@ -79,11 +79,22 @@ export const HubWorld: React.FC<VisualProps> = ({ seg, t }) => {
   const pills: { text: string; at: number }[] = [];
   seg.stepProps.forEach((s, n) => s.pill !== undefined && pills.push({ text: s.pill, at: hit(seg, n) - 0.1 }));
   const pill = pills.filter((p) => t >= p.at).pop();
+  // lower-panel phases (the map is wide, so the space under it carries the numbers)
+  const meshI = firstMode("mesh"), spokesI = firstMode("spokes"), inI = firstMode("in");
+  const phase = (from: number, to: number) => {
+    if (from < 0 || i < from) return 0;
+    const a = ease(t, hit(seg, from) - 0.15, 0.4);
+    return to >= 0 && i >= to ? a * (1 - ease(t, at(seg, to), 0.3)) : a;
+  };
+  const compareK = phase(vi, meshI);
+  const routesK = phase(meshI, inI);
+  const routes = spokesI >= 0 && i >= spokesI ? lerp(435, 30, ease(t, hit(seg, spokesI) - 0.1, 0.9)) : lerp(0, 435, ease(t, hit(seg, meshI) - 0.1, 1.6));
+  const full = spokesI >= 0 && i >= spokesI ? lerp(0.45, 0.96, ease(t, hit(seg, spokesI), 0.9)) : 0.45;
   const glow = 30 + 40 * inK * (1 - ease(t, outStart + 1.5, 1)) + Math.sin(t * 3) * 6;
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <svg width={1080} height={900} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <svg width={1080} height={1370} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>
           <pattern id="hubdots" width={18} height={18} patternUnits="userSpaceOnUse">
             <circle cx={9} cy={9} r={3.2} fill="#2f4a80" />
@@ -156,66 +167,121 @@ export const HubWorld: React.FC<VisualProps> = ({ seg, t }) => {
       <div style={{ position: "absolute", left: WOR[0] - 150, top: WOR[1] + 26, transform: `translateY(${float(t, 0.4, 2)}px)` }}>
         <Pill color={C.green} style={{ fontSize: 26, background: "#0d2a18" }}>Worcester · 40 mi</Pill>
       </div>
+      {/* your package: the drive vs the flight */}
+      {compareK > 0.01 && (
+        <div style={{ position: "absolute", left: 90, top: 800, opacity: compareK, transform: `translateY(${(1 - compareK) * 40}px)` }}>
+          <Card style={{ width: 900, padding: "28px 36px", boxSizing: "border-box" }}>
+            <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 4, color: C.dim }}>BOSTON → WORCESTER</div>
+            {[
+              { l: "By road", v: 40, c: C.green, k: 1 },
+              { l: "Via Memphis, both legs", v: 2200, c: C.red, k: via },
+            ].map((r) => (
+              <div key={r.l} style={{ marginTop: 22 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 40, fontWeight: 900 }}>
+                  <span>{r.l}</span>
+                  <span style={{ color: r.c, fontVariantNumeric: "tabular-nums" }}>~{Math.round(r.v * r.k).toLocaleString("en-US")} mi</span>
+                </div>
+                <div style={{ marginTop: 10, height: 30, borderRadius: 15, background: "#23232c" }}>
+                  <div style={{ height: 30, borderRadius: 15, width: `${Math.max(2, (r.v * r.k) / 22)}%`, background: r.c, boxShadow: `0 0 24px ${r.c}88` }} />
+                </div>
+              </div>
+            ))}
+          </Card>
+        </div>
+      )}
+      {/* routes needed, and how full the planes fly */}
+      {routesK > 0.01 && (
+        <div style={{ position: "absolute", left: 90, top: 790, opacity: routesK, transform: `translateY(${(1 - routesK) * 40}px)` }}>
+          <Card style={{ width: 900, padding: "26px 36px", boxSizing: "border-box", display: "flex", gap: 40, alignItems: "center" }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 4, color: C.dim }}>30 CITIES NEED</div>
+              <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 1.05, color: routes > 100 ? "#60a5fa" : "#fbbf24", fontVariantNumeric: "tabular-nums" }}>{Math.round(routes)}</div>
+              <div style={{ fontSize: 36, fontWeight: 800, color: C.dim }}>routes</div>
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 4, color: C.dim }}>EACH PLANE</div>
+              <svg width={380} height={150} viewBox="0 0 380 150" style={{ marginTop: 10 }}>
+                <path d="M 20 75 Q 20 45 60 45 L 320 45 Q 370 45 370 75 Q 370 105 320 105 L 60 105 Q 20 105 20 75 Z" fill="#23232c" stroke="#4b4b58" strokeWidth={4} />
+                {Array.from({ length: 12 }, (_, n) => (
+                  <rect key={n} x={50 + n * 23} y={58} width={16} height={34} rx={4} fill={n / 12 < full ? (full > 0.8 ? C.green : "#fbbf24") : "#33333d"} />
+                ))}
+              </svg>
+              <div style={{ fontSize: 40, fontWeight: 900, color: full > 0.8 ? C.green : "#fbbf24" }}>{full > 0.8 ? "flies full" : "half empty"}</div>
+            </div>
+          </Card>
+        </div>
+      )}
       {/* clock and package counter */}
       {showClock && (
-        <div style={{ position: "absolute", left: 50, top: 20, transform: `scale(${pop(t, hit(seg, first("clock")) - 0.2)})`, transformOrigin: "left top" }}>
-          <Card style={{ padding: "14px 26px" }}>
-            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 3, color: C.dim }}>MEMPHIS TIME</div>
-            <div style={{ fontSize: 60, fontWeight: 900, fontVariantNumeric: "tabular-nums", color: "#fde68a" }}>{clockText(clock)}</div>
+        <div style={{ position: "absolute", left: 90, top: 700, transform: `scale(${pop(t, hit(seg, first("clock")) - 0.2)})`, transformOrigin: "left top" }}>
+          <Card style={{ padding: "16px 30px", width: 440, boxSizing: "border-box", whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: 3, color: C.dim }}>MEMPHIS TIME</div>
+            <div style={{ fontSize: 70, fontWeight: 900, fontVariantNumeric: "tabular-nums", color: "#fde68a" }}>{clockText(clock)}</div>
           </Card>
         </div>
       )}
       {(cur.count ?? 0) > 0 && (
-        <div style={{ position: "absolute", right: 50, top: 20, transform: `scale(${pop(t, hit(seg, first("count")) - 0.2)})`, transformOrigin: "right top" }}>
-          <Card style={{ padding: "14px 26px", textAlign: "right" }}>
-            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 3, color: C.dim }}>PACKAGES TONIGHT</div>
-            <div style={{ fontSize: 60, fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{Math.round(count).toLocaleString("en-US")}</div>
+        <div style={{ position: "absolute", right: 90, top: 700, transform: `scale(${pop(t, hit(seg, first("count")) - 0.2)})`, transformOrigin: "right top" }}>
+          <Card style={{ padding: "16px 30px", width: 440, boxSizing: "border-box", textAlign: "right", whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: 3, color: C.dim }}>PACKAGES TONIGHT</div>
+            <div style={{ fontSize: 70, fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{Math.round(count).toLocaleString("en-US")}</div>
           </Card>
         </div>
       )}
       {/* inside the hub: the night sort */}
       {sortK > 0.01 && (
-        <div style={{ position: "absolute", left: 200, top: 200, transform: `scale(${sortK})`, opacity: Math.min(1, sortK * 2) }}>
-          <Card style={{ width: 680, height: 470, position: "relative", overflow: "hidden", border: "3px solid #fbbf2488" }}>
-            <div style={{ position: "absolute", left: 28, top: 20, fontSize: 26, fontWeight: 900, letterSpacing: 3, color: "#fbbf24" }}>INSIDE THE HUB · NIGHT SORT</div>
-            <svg width={680} height={470} style={{ position: "absolute", inset: 0 }}>
-              {[0, 1, 2, 3, 4].map((b) => {
-                const y = 110 + b * 72;
+        <div style={{ position: "absolute", left: 90, top: 900, transform: `scale(${sortK})`, opacity: Math.min(1, sortK * 2) }}>
+          <Card style={{ width: 900, height: 420, position: "relative", overflow: "hidden", border: "3px solid #fbbf2488" }}>
+            <div style={{ position: "absolute", left: 30, top: 22, fontSize: 30, fontWeight: 900, letterSpacing: 3, color: "#fbbf24" }}>INSIDE THE HUB · NIGHT SORT</div>
+            <svg width={900} height={420} style={{ position: "absolute", inset: 0 }}>
+              {[0, 1, 2, 3].map((b) => {
+                const y = 100 + b * 70;
                 return (
                   <g key={b}>
-                    <rect x={-20} y={y} width={720} height={34} rx={8} fill="#2a2a33" transform={`rotate(${(b - 2) * 4} 340 ${y})`} />
-                    <line x1={-20} y1={y + 17} x2={720} y2={y + 17} stroke="#44444f" strokeWidth={4} strokeDasharray="14 12" strokeDashoffset={-t * 140} transform={`rotate(${(b - 2) * 4} 340 ${y})`} />
-                    {Array.from({ length: 6 }, (_, n) => {
-                      const x = ((t * 180 + n * 130 + b * 47) % 820) - 60;
-                      return <rect key={n} x={x} y={y + 2} width={44} height={30} rx={4} fill={["#d6a76c", "#c08b52", "#e2b97f"][n % 3]} transform={`rotate(${(b - 2) * 4} 340 ${y})`} />;
+                    <rect x={-20} y={y} width={940} height={40} rx={8} fill="#2a2a33" transform={`rotate(${(b - 1.5) * 4} 450 ${y})`} />
+                    <line x1={-20} y1={y + 20} x2={940} y2={y + 20} stroke="#44444f" strokeWidth={4} strokeDasharray="14 12" strokeDashoffset={-t * 140} transform={`rotate(${(b - 1.5) * 4} 450 ${y})`} />
+                    {Array.from({ length: 7 }, (_, n) => {
+                      const x = ((t * 200 + n * 150 + b * 47) % 1050) - 70;
+                      return <rect key={n} x={x} y={y + 3} width={52} height={34} rx={4} fill={["#d6a76c", "#c08b52", "#e2b97f"][n % 3]} transform={`rotate(${(b - 1.5) * 4} 450 ${y})`} />;
                     })}
                   </g>
                 );
               })}
-              <rect x={320} y={90} width={14} height={380} fill="#ef4444" opacity={0.35 + 0.3 * Math.abs(Math.sin(t * 8))} />
+              <rect x={440} y={80} width={16} height={340} fill="#ef4444" opacity={0.35 + 0.3 * Math.abs(Math.sin(t * 8))} />
             </svg>
-            <div style={{ position: "absolute", right: 24, bottom: 20 }}>
-              <Pill color="#fbbf24" style={{ fontSize: 30, background: "#2a2106" }}>84 miles of conveyor</Pill>
+            <div style={{ position: "absolute", right: 26, bottom: 22 }}>
+              <Pill color="#fbbf24" style={{ fontSize: 38, background: "#2a2106" }}>84 miles of conveyor</Pill>
             </div>
           </Card>
         </div>
       )}
       {/* tracking card */}
       {track > 0 && (
-        <div style={{ position: "absolute", left: 60, top: 640, transform: `scale(${track}) rotate(-2deg)`, transformOrigin: "left top" }}>
-          <Card style={{ padding: "20px 28px", width: 520 }}>
-            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 3, color: C.dim }}>TRACKING</div>
-            <div style={{ fontSize: 40, fontWeight: 900, marginTop: 6 }}>Memphis, TN</div>
-            <div style={{ fontSize: 30, fontWeight: 700, color: "#fde68a" }}>2:04 AM · In transit</div>
+        <div style={{ position: "absolute", left: 140, top: 890, transform: `scale(${track}) rotate(-1.5deg)`, transformOrigin: "left top" }}>
+          <Card style={{ padding: "26px 36px", width: 800, boxSizing: "border-box" }}>
+            <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 4, color: C.dim }}>TRACKING</div>
+            {[
+              { p: "Boston, MA", s: "9:40 PM · Picked up", c: C.blue, k: 1 },
+              { p: "Memphis, TN", s: "2:04 AM · In transit", c: "#fbbf24", k: pop(t, hit(seg, ti) + 0.3) },
+              { p: "Worcester, MA", s: "Out for delivery", c: C.green, k: pop(t, hit(seg, ti) + 0.8) },
+            ].map((r, n) => (
+              <div key={r.p} style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 18, opacity: Math.min(1, r.k * 2), transform: `translateX(${(1 - Math.min(1, r.k)) * 30}px)` }}>
+                <div style={{ width: 26, height: 26, borderRadius: 13, background: r.c, boxShadow: n === 1 ? `0 0 ${16 + 8 * Math.sin(t * 5)}px ${r.c}` : "none" }} />
+                <div>
+                  <div style={{ fontSize: 48, fontWeight: 900 }}>{r.p}</div>
+                  <div style={{ fontSize: 32, fontWeight: 700, color: n === 1 ? "#fde68a" : C.dim }}>{r.s}</div>
+                </div>
+              </div>
+            ))}
           </Card>
         </div>
       )}
       {pill && pill.text && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 790, display: "flex", justifyContent: "center", transform: `scale(${pop(t, pill.at)})` }}>
-          <Pill color="#fbbf24" style={{ fontSize: 36, background: "#2a2106" }}>{pill.text}</Pill>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 960, display: "flex", justifyContent: "center", transform: `scale(${pop(t, pill.at)})` }}>
+          <Pill color="#fbbf24" style={{ fontSize: 38, background: "#2a2106" }}>{pill.text}</Pill>
         </div>
       )}
-      <div style={{ position: "absolute", left: 30, bottom: 6, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "#5c6380" }}>Illustration · simplified map</div>
+      <div style={{ position: "absolute", left: 60, top: 1330, fontFamily: FONT, fontSize: 22, fontWeight: 600, color: "#5c6380" }}>Illustration · simplified map</div>
     </div>
   );
 };
