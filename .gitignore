@@ -14,3 +14,4 @@ Examples/
 .claude/settings.local.json
 # premise list (working notes, not code)
 premises.md
+posting/**/*.mp4
