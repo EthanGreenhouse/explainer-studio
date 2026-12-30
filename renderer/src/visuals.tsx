@@ -835,10 +835,11 @@ const PriceWorld: React.FC<VisualProps> = ({ seg, t }) => {
       )}
       {/* your phone */}
       {cur.price !== prev.price && t > hit(seg, i) - 0.05 && (
-        <div style={{ position: "absolute", left: 640, top: 60, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${up ? C.red : C.green}88, transparent 70%)`, opacity: Math.max(0, 1 - (t - hit(seg, i)) * 1.6), transform: `scale(${0.6 + (t - hit(seg, i)) * 1.2})` }} />
+        <div style={{ position: "absolute", left: 602, top: 110, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${up ? C.red : C.green}88, transparent 70%)`, opacity: Math.max(0, 1 - (t - hit(seg, i)) * 1.6), transform: `scale(${0.6 + (t - hit(seg, i)) * 1.2})` }} />
       )}
-      <div style={{ position: "absolute", left: 660, top: 0, zoom: 0.86 }}>
-        <Phone tilt={-12} t={t} ph={1}>
+      <div style={{ position: "absolute", left: 660, top: 0 }}>
+      <div style={{ zoom: 0.86 }}>
+        <Phone tilt={-6} t={t} ph={1}>
           <div style={{ position: "absolute", inset: 0, padding: "70px 30px 0" }}>
             <div style={{ fontSize: 24, fontWeight: 800, color: C.dim, letterSpacing: 2 }}>{seg.props.app}</div>
             <div style={{ height: 210, margin: "22px 0", borderRadius: 28, background: "linear-gradient(160deg,#2b2b36,#1a1a21)", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -857,6 +858,7 @@ const PriceWorld: React.FC<VisualProps> = ({ seg, t }) => {
             </div>
           )}
         </Phone>
+      </div>
       </div>
       {engine >= 0 && t > hit(seg, engine) - 0.2 && (
         <svg width={1080} height={900} style={{ position: "absolute", inset: 0, overflow: "visible" }}>

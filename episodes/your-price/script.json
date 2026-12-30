@@ -1,394 +1,69 @@
 {
   "title": "Why the app charged more inside the store",
+  "question": "Why +$30 just for walking in?",
   "voice": "am_michael",
   "speed": 1.25,
   "facts_to_check": [
     "KARE 11 (Minneapolis), Feb 2019: a viewer saw an electric razor at $69.99 in the Target app in the parking lot and paid $99.99 inside; in KARE's test 4 of 10 products cost more once inside, a Dyson vacuum +$148.",
     "Target then changed the app to label prices as 'online' or 'in-store'; it said the app shows in-store prices in the store and online prices elsewhere (KARE 11, MPR, Fox Business).",
-    "The 'online the price has to fight' reasoning is our explanation of why stores price this way, not Target's stated reason.",
+    "The answer ('online the price has to compete; in the store you've stopped comparing') is our explanation of why stores price this way, not Target's stated reason.",
     "WSJ, 2012: Staples' website showed different prices by ZIP code; Orbitz showed Mac users pricier hotels first.",
     "Abandoned-cart discount messages are a common retail practice (general claim, no single source).",
     "Oct 2026: the FTC ordered nine companies, Target among them, to explain whether they use personal data to set prices (Engadget, Fox Business)."
   ],
   "beats": [
-    {
-      "text": "In the parking lot, this razor was $69.99 in the Target app.",
-      "key": "$69.99",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "app": "STORE APP",
-        "item": "Electric razor",
-        "price": 69.99,
-        "you": "lot"
-      },
-      "focus": [
-        700,
-        340,
-        1.15
-      ]
-    },
-    {
-      "text": "Walk inside, open the same app,",
-      "key": "inside",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "you": "store"
-      },
-      "focus": [
-        430,
-        300,
-        1.35
-      ]
-    },
-    {
-      "text": "and it's $99.99.",
-      "key": "$99.99",
-      "sfx": "punch@$99.99",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "price": 99.99
-      },
-      "focus": [
-        820,
-        300,
-        1.45
-      ]
-    },
-    {
-      "text": "Same razor. Same app. Different spot.",
-      "key": "Different spot",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        540,
-        450,
-        1.0
-      ]
-    },
-    {
-      "text": "A Minneapolis TV station caught this in 2019.",
-      "key": "2019",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "pill": "KARE 11 investigation, 2019"
-      },
-      "focus": [
-        400,
-        220,
-        1.2
-      ]
-    },
-    {
-      "text": "A Dyson vacuum jumped $148.",
-      "key": "$148",
-      "sfx": "cash@$148",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "pill": "Dyson vacuum: +$148 inside"
-      },
-      "focus": [
-        400,
-        220,
-        1.2
-      ]
-    },
-    {
-      "text": "So what changed? Not the razor.",
-      "key": "Not",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        820,
-        300,
-        1.3
-      ]
-    },
-    {
-      "text": "Where you were standing.",
-      "key": "standing",
-      "sfx": "sting@standing",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        430,
-        330,
-        1.6
-      ]
-    },
-    {
-      "text": "The app checks your location,",
-      "key": "location",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "chip": "Location: in the store"
-      },
-      "focus": [
-        780,
-        700,
-        1.25
-      ]
-    },
-    {
-      "text": "and shows one price on the road, and another in the store.",
-      "key": "another",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "priceLabel": "in-store price"
-      },
-      "focus": [
-        700,
-        450,
-        1.05
-      ]
-    },
-    {
-      "text": "Imagine you're on your couch, comparing three websites.",
-      "key": "comparing",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "you": "home",
-        "price": 69.99,
-        "priceLabel": "online price",
-        "tabs": true
-      },
-      "focus": [
-        360,
-        520,
-        1.2
-      ]
-    },
-    {
-      "text": "Too expensive? One tap, and you're gone.",
-      "key": "gone",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        300,
-        450,
-        1.35
-      ]
-    },
-    {
-      "text": "So online, the price has to fight.",
-      "key": "fight",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        820,
-        300,
-        1.35
-      ]
-    },
-    {
-      "text": "But once you've driven to the store,",
-      "key": "driven",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "you": "store",
-        "tabs": false
-      },
-      "focus": [
-        500,
-        420,
-        1.1
-      ]
-    },
-    {
-      "text": "you're not leaving over thirty dollars.",
-      "key": "thirty dollars",
-      "sfx": "cash@thirty",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "price": 99.99,
-        "priceLabel": "in-store price"
-      },
-      "focus": [
-        820,
-        300,
-        1.4
-      ]
-    },
-    {
-      "text": "Your location told the app which shopper you are.",
-      "key": "which shopper",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        790,
-        700,
-        1.3
-      ]
-    },
-    {
-      "text": "And location is just one signal.",
-      "key": "one signal",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        700,
-        520,
-        1.0
-      ]
-    },
-    {
-      "text": "Staples showed different prices by ZIP code.",
-      "key": "ZIP code",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "chip": "Your ZIP code",
-        "note": "Staples, 2012"
-      },
-      "focus": [
-        790,
-        720,
-        1.3
-      ]
-    },
-    {
-      "text": "Orbitz showed Mac users pricier hotels first.",
-      "key": "Mac",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "chip": "Your device",
-        "note": "Orbitz, 2012"
-      },
-      "focus": [
-        790,
-        740,
-        1.3
-      ]
-    },
-    {
-      "text": "That's also why a coupon pops up right after you leave something in your cart.",
-      "key": "coupon",
-      "sfx": "ding@coupon",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world",
-        "chip": "Your cart",
-        "notify": "Still thinking? Here's 10% off."
-      },
-      "focus": [
-        820,
-        300,
-        1.35
-      ]
-    },
-    {
-      "text": "The app guessed you needed a push.",
-      "key": "push",
-      "visual": {
-        "id": "w1",
-        "kind": "price_world"
-      },
-      "focus": [
-        700,
-        480,
-        1.0
-      ]
-    },
-    {
-      "text": "In October, the FTC ordered nine companies to explain how they set prices.",
-      "key": "nine companies",
-      "sfx": "punch@nine",
-      "visual": {
-        "id": "ftc",
-        "kind": "doc",
-        "header": "FEDERAL TRADE COMMISSION",
-        "title": "Explain how you set prices",
-        "names": [
-          "Uber",
-          "Lyft",
-          "Walmart",
-          "Target",
-          "DoorDash",
-          "Instacart",
-          "Delta",
-          "United",
-          "JetBlue"
-        ]
-      }
-    },
-    {
-      "text": "Target is one of them.",
-      "key": "Target",
-      "sfx": "punch@target",
-      "visual": {
-        "id": "ftc",
-        "kind": "doc",
-        "highlight": "Target"
-      }
-    },
-    {
-      "text": "So the price on your screen isn't just about the product.",
-      "key": "isn't",
-      "visual": {
-        "id": "w2",
-        "kind": "price_world",
-        "app": "STORE APP",
-        "item": "Electric razor",
-        "price": 99.99,
-        "you": "store",
-        "priceLabel": "in-store price",
-        "base": 69.99
-      },
-      "focus": [
-        700,
-        400,
-        1.15
-      ]
-    },
-    {
-      "text": "It's about where you are, and who the app thinks you are.",
-      "key": "who",
-      "visual": {
-        "id": "w2",
-        "kind": "price_world"
-      },
-      "focus": [
-        500,
-        380,
-        1.0
-      ]
-    },
-    {
-      "text": "Send this to the friend who always checks prices in the store.",
-      "key": "Send",
-      "visual": {
-        "id": "w2",
-        "kind": "price_world"
-      },
-      "focus": [
-        820,
-        300,
-        1.3
-      ]
-    }
+    {"text": "Why would the same app charge you thirty dollars more, just for walking into a store?", "key": "thirty dollars more",
+     "visual": {"id": "w1", "kind": "price_world", "app": "STORE APP", "item": "Electric razor", "price": 69.99, "you": "lot"}, "focus": [540, 420, 1.0]},
+    {"text": "In the parking lot, this razor was $69.99 in the Target app.", "key": "$69.99",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [832, 340, 1.35]},
+    {"text": "Walk inside, open the same app,", "key": "inside",
+     "visual": {"id": "w1", "kind": "price_world", "you": "store"}, "focus": [430, 300, 1.35]},
+    {"text": "and it's $99.99.", "key": "$99.99", "sfx": "punch@$99.99",
+     "visual": {"id": "w1", "kind": "price_world", "price": 99.99}, "focus": [832, 340, 1.45]},
+    {"text": "A Minneapolis TV station caught this in 2019.", "key": "2019",
+     "visual": {"id": "w1", "kind": "price_world", "pill": "KARE 11 investigation, 2019"}, "focus": [400, 220, 1.2]},
+    {"text": "A Dyson vacuum jumped $148.", "key": "$148", "sfx": "cash@$148",
+     "visual": {"id": "w1", "kind": "price_world", "pill": "Dyson vacuum: +$148 inside"}, "focus": [400, 220, 1.2]},
+    {"text": "It wasn't a glitch. And it wasn't the razor.", "key": "glitch",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [832, 340, 1.3]},
+    {"text": "To see why, imagine you're on your couch, comparing three websites.", "key": "comparing",
+     "visual": {"id": "w1", "kind": "price_world", "you": "home", "price": 69.99, "priceLabel": "online price", "tabs": true}, "focus": [360, 520, 1.2]},
+    {"text": "Too expensive? One tap, and you're gone.", "key": "gone",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [300, 450, 1.35]},
+    {"text": "So the online price has to fight for you.", "key": "fight",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [832, 340, 1.35]},
+    {"text": "Now imagine you've already driven to the store.", "key": "driven",
+     "visual": {"id": "w1", "kind": "price_world", "you": "store", "tabs": false}, "focus": [500, 420, 1.1]},
+    {"text": "You're standing in the aisle.", "key": "aisle",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [430, 330, 1.5]},
+    {"text": "Are you really leaving over thirty dollars?", "key": "leaving", "sfx": "cash@thirty",
+     "visual": {"id": "w1", "kind": "price_world", "price": 99.99, "priceLabel": "in-store price"}, "focus": [832, 340, 1.4]},
+    {"text": "The app knows where you are,", "key": "where",
+     "visual": {"id": "w1", "kind": "price_world", "chip": "Location: in the store"}, "focus": [790, 700, 1.25]},
+    {"text": "so it knows which shopper you are.", "key": "which shopper",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [700, 520, 1.0]},
+    {"text": "And location is just one signal.", "key": "one signal",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [790, 700, 1.15]},
+    {"text": "Staples showed different prices by ZIP code.", "key": "ZIP code",
+     "visual": {"id": "w1", "kind": "price_world", "chip": "Your ZIP code", "note": "Staples, 2012"}, "focus": [790, 720, 1.3]},
+    {"text": "Orbitz showed Mac users pricier hotels first.", "key": "Mac",
+     "visual": {"id": "w1", "kind": "price_world", "chip": "Your device", "note": "Orbitz, 2012"}, "focus": [790, 740, 1.3]},
+    {"text": "That's also why a coupon pops up right after you leave something in your cart.", "key": "coupon", "sfx": "ding@coupon",
+     "visual": {"id": "w1", "kind": "price_world", "chip": "Your cart", "notify": "Still thinking? Here's 10% off."}, "focus": [832, 300, 1.35]},
+    {"text": "The app guessed you needed a push.", "key": "push",
+     "visual": {"id": "w1", "kind": "price_world"}, "focus": [700, 480, 1.0]},
+    {"text": "In October, the FTC ordered nine companies to explain how they set prices.", "key": "nine companies", "sfx": "punch@nine",
+     "visual": {"id": "ftc", "kind": "doc", "header": "FEDERAL TRADE COMMISSION", "title": "Explain how you set prices",
+                "names": ["Uber", "Lyft", "Walmart", "Target", "DoorDash", "Instacart", "Delta", "United", "JetBlue"]}},
+    {"text": "Target is one of them.", "key": "Target", "sfx": "punch@target",
+     "visual": {"id": "ftc", "kind": "doc", "highlight": "Target"}},
+    {"text": "So why thirty dollars more inside?", "key": "thirty dollars",
+     "visual": {"id": "w2", "kind": "price_world", "app": "STORE APP", "item": "Electric razor", "base": 69.99, "price": 99.99, "you": "store", "priceLabel": "in-store price"}, "focus": [540, 420, 1.0]},
+    {"text": "Because inside, you've stopped comparing.", "key": "stopped comparing", "answer": true, "sfx": "ding@stopped",
+     "visual": {"id": "w2", "kind": "price_world"}, "focus": [430, 330, 1.45]},
+    {"text": "The price isn't about the razor. It's about where you're standing.", "key": "standing",
+     "visual": {"id": "w2", "kind": "price_world"}, "focus": [832, 340, 1.3]},
+    {"text": "Send this to the friend who always checks prices in the store.", "key": "Send",
+     "visual": {"id": "w2", "kind": "price_world"}, "focus": [540, 420, 1.0]}
   ]
 }

@@ -7,6 +7,8 @@ How it fits together and the `script.json` format: `README.md`.
 - Writing a script (from 10M-view explainers in `Examples/` and research on explainers):
   - Open on a contradiction the viewer has lived ("reacts to a light brush, ignores a pen pressed hard"), then
     within ~5 s a twist that reframes it ("it isn't feeling pressure, it's measuring your body's electricity").
+  - Ask the episode's question in the first line (`question` in script.json pins it under the captions) and answer
+    it outright near the end (mark that beat `"answer": true`); tease, don't answer, in between.
   - Explain one mechanism as a chain of cause and effect. No lists, no numbered parts.
   - Carry it with an "imagine" scene ("Imagine you're texting a friend and just typed T, I, M").
   - One visual world that persists and evolves (zoom in, zoom out, live numbers); cut away from it rarely.

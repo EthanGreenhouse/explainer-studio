@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Composition, Easing, Html5Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from "remotion";
 import { Captions } from "./Captions";
-import { chunks, cues, segments, type Script, type Segment, type Timing } from "./timeline";
-import { C } from "./ui";
+import { chunks, cues, question, segments, type Script, type Segment, type Timing } from "./timeline";
+import { C, FONT, ease, pop } from "./ui";
 import { VISUALS } from "./visuals";
 
 // The explainer short: captions on top, one visual at a time below them. Something changes on every beat: a new
@@ -25,7 +25,7 @@ const ZOOM: Record<string, number> = {
   phones: 1.12, data_web: 1.05, term: 1.05, doc: 1.12, list: 1.3, price_world: 1.0,
 };
 const SFX: Record<string, { file: string; volume: number }> = {
-  whoosh: { file: "whoosh.wav", volume: 0.3 },
+  whoosh: { file: "whoosh.wav", volume: 0.14 },
   pop: { file: "pop.wav", volume: 0.45 },
   cash: { file: "cash.wav", volume: 0.35 },
   punch: { file: "punch.wav", volume: 0.4 },
@@ -43,6 +43,23 @@ function rand(n: number): number {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 }
+
+/** The episode's open question, pinned under the captions until the video answers it (then it turns green). */
+const Question: React.FC<{ q: { text: string; from: number; answered: number }; t: number }> = ({ q, t }) => {
+  const k = pop(t, q.from, 0.45);
+  const done = ease(t, q.answered, 0.3);
+  const gone = ease(t, q.answered + 2.2, 0.4);
+  if (k <= 0 || gone >= 1) return null;
+  const color = done > 0.5 ? C.green : C.yellow;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 438, display: "flex", justifyContent: "center", opacity: Math.min(1, k * 2) * (1 - gone) }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "12px 28px 12px 14px", borderRadius: 999, background: "rgba(20,20,26,0.92)", border: `3px solid ${color}`, fontFamily: FONT, fontSize: 38, fontWeight: 800, color: C.text, transform: `scale(${k * (1 + 0.08 * Math.sin(Math.min(1, done) * Math.PI))})`, boxShadow: `0 0 40px ${color}55` }}>
+        <div style={{ width: 48, height: 48, borderRadius: 24, background: color, color: "#111", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 900 }}>{done > 0.5 ? "✓" : "?"}</div>
+        {q.text}
+      </div>
+    </div>
+  );
+};
 
 const Background: React.FC<{ t: number; accent: string }> = ({ t, accent }) => (
   <AbsoluteFill style={{ background: C.bg }}>
@@ -107,6 +124,7 @@ export const ExplainerShort: React.FC<ExplainerProps> = ({ slug, script, timing 
   const segs = useMemo(() => (script && timing ? segments(script, timing) : []), [script, timing]);
   const caps = useMemo(() => (script && timing ? chunks(script, timing) : []), [script, timing]);
   const sounds = useMemo(() => (script && timing ? cues(script, timing) : []), [script, timing]);
+  const q = useMemo(() => (script && timing ? question(script, timing) : null), [script, timing]);
   if (!script || !timing) return <AbsoluteFill style={{ background: C.bg }} />;
   const live = segs.find((s) => t >= s.start && t < s.end) ?? segs[0];
   const accent = (live?.props.accent as string) ?? (live?.props.color as string) ?? C.blue;
@@ -149,6 +167,7 @@ export const ExplainerShort: React.FC<ExplainerProps> = ({ slug, script, timing 
         );
       })}
       </AbsoluteFill>
+      {q && <Question q={q} t={t} />}
       <Captions chunks={caps} t={t} />
 
       <Html5Audio src={staticFile(`episodes/${slug}/voice.wav`)} />
