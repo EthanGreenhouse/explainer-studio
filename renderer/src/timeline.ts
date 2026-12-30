@@ -1,7 +1,7 @@
 // Explainer timeline: script beats + word timings -> visual segments and caption chunks (all times in seconds).
 
 export type Word = { w: string; s: number; e: number };
-export type ScriptBeat = { text: string; key: string; visual: { id: string; kind: string }; pose: string };
+export type ScriptBeat = { text: string; key: string; visual: { id: string; kind: string } };
 export type Script = { slug: string; title: string; beats: ScriptBeat[] };
 export type Timing = { duration: number; beats: { start: number; end: number; words: Word[] }[] };
 

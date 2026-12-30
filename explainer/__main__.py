@@ -43,7 +43,9 @@ def main(argv: list[str] | None = None) -> None:
     raw = ep / "video.raw.mp4"
     npx = shutil.which("npx") or "npx"
     subprocess.run([npx, "remotion", "render", "src/index.ts", "ExplainerShort", str(raw),
-                    f"--props={json.dumps({'slug': slug})}", "--log=error"], cwd=RENDERER, check=True)
+                    f"--props={json.dumps({'slug': slug})}", "--log=error",
+                    # lossless frames and a high-quality encode: text and thin edges stay sharp after platform re-encoding
+                    "--image-format=png", "--crf=12", "--x264-preset=slow"], cwd=RENDERER, check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy",
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", str(ep / "video.mp4")], check=True)
     raw.unlink()

@@ -85,7 +85,7 @@ const CompareBars: React.FC<VisualProps> = ({ seg, t }) => {
         ))}
         {bars.map((x, i) => (
           <div key={i} style={{ position: "absolute", bottom: 130, left: 130 + i * 340, width: 260, display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ fontSize: 62, fontWeight: 900, color: x.color === C.red ? C.text : "#d4d4d8", opacity: pop(t, x.at, 0.3), marginBottom: 14 }}>
+            <div style={{ fontSize: 62, fontWeight: 900, color: x.color === C.red ? C.text : "#d4d4d8", opacity: x.k > 0.02 ? pop(t, x.at + 0.1, 0.3) : 0, marginBottom: 14 }}>
               +{Math.round(x.v).toLocaleString("en-US")}%
             </div>
             <div

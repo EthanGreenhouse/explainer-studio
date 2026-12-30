@@ -14,8 +14,7 @@
       "visual": {
         "id": "price",
         "kind": "price_tag"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "Since 1977, textbook prices went up over one thousand percent.",
@@ -23,8 +22,7 @@
       "visual": {
         "id": "bars",
         "kind": "compare_bars"
-      },
-      "pose": "hands_head"
+      }
     },
     {
       "text": "Prices overall? About three hundred.",
@@ -32,8 +30,7 @@
       "visual": {
         "id": "bars",
         "kind": "compare_bars"
-      },
-      "pose": "shrug"
+      }
     },
     {
       "text": "So why? Start with who picks the book.",
@@ -41,8 +38,7 @@
       "visual": {
         "id": "flow",
         "kind": "who_pays"
-      },
-      "pose": "think"
+      }
     },
     {
       "text": "Your professor chooses it.",
@@ -50,8 +46,7 @@
       "visual": {
         "id": "flow",
         "kind": "who_pays"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "But you pay for it.",
@@ -59,8 +54,7 @@
       "visual": {
         "id": "flow",
         "kind": "who_pays"
-      },
-      "pose": "point_viewer"
+      }
     },
     {
       "text": "The person picking never sees the price, and you can't shop around.",
@@ -68,8 +62,7 @@
       "visual": {
         "id": "flow",
         "kind": "who_pays"
-      },
-      "pose": "shrug"
+      }
     },
     {
       "text": "Second, almost the whole market is three companies.",
@@ -77,8 +70,7 @@
       "visual": {
         "id": "grid",
         "kind": "share_grid"
-      },
-      "pose": "three"
+      }
     },
     {
       "text": "About eighty percent of every new book sold.",
@@ -86,8 +78,7 @@
       "visual": {
         "id": "grid",
         "kind": "share_grid"
-      },
-      "pose": "hands_head"
+      }
     },
     {
       "text": "Now, the old way to save: used books.",
@@ -95,8 +86,7 @@
       "visual": {
         "id": "books",
         "kind": "editions"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "Buy one used, and the publisher makes nothing.",
@@ -104,8 +94,7 @@
       "visual": {
         "id": "books",
         "kind": "editions"
-      },
-      "pose": "shrug"
+      }
     },
     {
       "text": "So every few years, there's a new edition.",
@@ -113,8 +102,7 @@
       "visual": {
         "id": "books",
         "kind": "editions"
-      },
-      "pose": "think"
+      }
     },
     {
       "text": "Same chapters, new page numbers, and your used copy is useless.",
@@ -122,8 +110,7 @@
       "visual": {
         "id": "books",
         "kind": "editions"
-      },
-      "pose": "facepalm"
+      }
     },
     {
       "text": "Then came the new trick: access codes.",
@@ -131,8 +118,7 @@
       "visual": {
         "id": "code",
         "kind": "access_code"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "Your homework lives online, behind a code that works once.",
@@ -140,8 +126,7 @@
       "visual": {
         "id": "code",
         "kind": "access_code"
-      },
-      "pose": "one"
+      }
     },
     {
       "text": "Try to sell it after the semester, and it's already used.",
@@ -149,8 +134,7 @@
       "visual": {
         "id": "code",
         "kind": "access_code"
-      },
-      "pose": "facepalm"
+      }
     },
     {
       "text": "And now lots of schools just put it on your tuition bill.",
@@ -158,8 +142,7 @@
       "visual": {
         "id": "bill",
         "kind": "tuition_bill"
-      },
-      "pose": "hands_head"
+      }
     },
     {
       "text": "It's called inclusive access, and you're signed up by default.",
@@ -167,8 +150,7 @@
       "visual": {
         "id": "bill",
         "kind": "tuition_bill"
-      },
-      "pose": "shrug"
+      }
     },
     {
       "text": "But the rules say you have to be allowed to opt out.",
@@ -176,8 +158,7 @@
       "visual": {
         "id": "bill",
         "kind": "tuition_bill"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "So before you pay three hundred dollars,",
@@ -185,8 +166,7 @@
       "visual": {
         "id": "list",
         "kind": "checklist"
-      },
-      "pose": "point_viewer"
+      }
     },
     {
       "text": "check the library, ask if the old edition works,",
@@ -194,8 +174,7 @@
       "visual": {
         "id": "list",
         "kind": "checklist"
-      },
-      "pose": "point_up"
+      }
     },
     {
       "text": "and ask if you really need the code. If not, opt out.",
@@ -203,8 +182,7 @@
       "visual": {
         "id": "list",
         "kind": "checklist"
-      },
-      "pose": "thumbs_up"
+      }
     },
     {
       "text": "Follow for more.",
@@ -212,8 +190,7 @@
       "visual": {
         "id": "follow",
         "kind": "follow"
-      },
-      "pose": "wave"
+      }
     }
   ]
 }
